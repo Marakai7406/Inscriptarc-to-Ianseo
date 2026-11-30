@@ -3,13 +3,16 @@
  * index.php — Point d'entrée du module Inscriptarc to Ianseo.
  *
  * Comportement :
- *  1. Contrôle d'accès IANSEO (identique à avant).
+ *  1. Contrôle d'accès IANSEO.
  *  2. À chaque ouverture du module : vérifie la version locale (fichier VERSION)
  *     par rapport à celle publiée sur GitHub, et l'état du correctif ListLoad.php.
- *  3. Affiche une bannière d'information/action si nécessaire, puis l'outil
- *     HTML existant (generateur_import_ianseo_v2.html), INCHANGÉ : il est injecté
- *     tel quel, la bannière est simplement insérée juste après <body>.
- *  4. Traite les actions de mise à jour (POST), avec confirmation explicite
+ *  3. Affiche la page DANS l'interface Ianseo (en-tête, menu) : bannières
+ *     d'information/action si nécessaire, puis l'outil generateur_import_ianseo_v2.html
+ *     (son <style> et le contenu de son <body>, sans modification du fichier sur disque).
+ *  4. Fournit à l'outil la configuration de l'import direct (concours ouvert, liste des
+ *     concours, droits, état du correctif) : l'import lui-même est envoyé par l'outil à
+ *     Partecipants/ListLoad.php d'Ianseo, exactement comme un import manuel.
+ *  5. Traite les actions de mise à jour (POST), avec confirmation explicite
  *     côté utilisateur (bouton) et jeton anti-rejeu en session.
  */
 
@@ -82,6 +85,55 @@ $UpdateInfo   = Inscriptarc_CheckRemoteVersion(INSCRIPTARC_GITHUB_USER, INSCRIPT
 
 // --- état du correctif ListLoad.php ---
 $ListLoadStatus = Inscriptarc_DetectListLoadStatus($ListLoadPath);
+
+/**
+ * Liste des concours visibles par l'utilisateur, avec le même filtre d'authentification
+ * que la page d'accueil d'Ianseo (index.php). L'ouverture effective passe de toute façon
+ * par Common/TourOn.php, qui applique ses propres contrôles.
+ */
+function Inscriptarc_ListTournaments()
+{
+    $AuthFilter = array();
+    if (defined('AuthModule') && AuthModule && !empty($_SESSION['AUTH_ENABLE']) && empty($_SESSION['AUTH_ROOT'])) {
+        $compList = array();
+        foreach (($_SESSION['AUTH_COMP'] ?? array()) as $comp) {
+            if (strpos($comp, '%') !== false) {
+                $AuthFilter[] = 'ToCode LIKE ' . StrSafe_DB($comp);
+            } else {
+                $compList[] = $comp;
+            }
+        }
+        $AuthFilter[] = count($compList)
+            ? 'FIND_IN_SET(ToCode, ' . StrSafe_DB(implode(',', $compList)) . ') != 0'
+            : 'ToCode IS NULL';
+    }
+    $Rs = safe_r_sql("SELECT ToId, ToCode, ToName, DATE_FORMAT(ToWhenFrom, '%d/%m/%Y') AS DtFrom
+        FROM Tournament "
+        . (count($AuthFilter) ? 'WHERE ' . implode(' OR ', $AuthFilter) . ' ' : '')
+        . "ORDER BY ToWhenTo DESC, ToWhenFrom DESC, ToCode ASC");
+    $List = array();
+    while ($Row = safe_fetch($Rs)) {
+        $List[] = array(
+            'id'    => (int) $Row->ToId,
+            'label' => trim($Row->ToCode . ' — ' . $Row->ToName . ($Row->DtFrom ? ' (' . $Row->DtFrom . ')' : '')),
+        );
+    }
+    return $List;
+}
+
+// --- configuration de l'import direct, transmise à l'outil HTML ---
+$CurrentTourId = !empty($_SESSION['TourId']) ? (int) $_SESSION['TourId'] : 0;
+$ImportConfig  = array(
+    'tourId'      => $CurrentTourId,
+    'tourName'    => $CurrentTourId ? (string) ($_SESSION['TourName'] ?? '') : '',
+    'tours'       => Inscriptarc_ListTournaments(),
+    // Même droit que la page Participants > Import d'Ianseo (Partecipants/ListLoad.php).
+    'canImport'   => $CurrentTourId ? (bool) hasFullACL(AclParticipants, 'pAdvancedEntries', AclReadWrite) : false,
+    'patchStatus' => $ListLoadStatus,
+    'listLoadUrl' => $CFG->ROOT_DIR . 'Partecipants/ListLoad.php',
+    'tourOnUrl'   => $CFG->ROOT_DIR . 'Common/TourOn.php',
+    'backTo'      => $CFG->ROOT_DIR . 'Modules/Custom/InscriptarcImport/index.php',
+);
 
 /**
  * Construit le petit panneau de bannières (HTML autonome, scopé par préfixe de classes
@@ -157,15 +209,28 @@ function Inscriptarc_RenderBanner($Flash, $UpdateInfo, $ListLoadStatus, $LocalVe
 
 $BannerHtml = Inscriptarc_RenderBanner($Flash, $UpdateInfo, $ListLoadStatus, $LocalVersion, $InscriptarcToken);
 
-// --- injection de la bannière dans l'outil HTML existant, SANS le modifier sur disque ---
-$ToolHtml = file_get_contents(INSCRIPTARC_MODULE_DIR . '/generateur_import_ianseo_v2.html');
-// Important : la librairie xlsx.js embarquée contient elle-même, dans une chaîne JS minifiée,
-// le texte "<body>" (export HTML interne de SheetJS). Un remplacement global casserait ce script.
-// On ne remplace donc QUE la première occurrence, qui est forcément la vraie balise d'ouverture du document.
-// preg_replace_callback (plutôt que preg_replace) évite tout souci d'échappement de $ ou \ dans $BannerHtml.
-$ToolHtml = preg_replace_callback('/<body>/', function ($m) use ($BannerHtml) {
-    return $m[0] . $BannerHtml;
-}, $ToolHtml, 1);
+// --- extraction de l'outil HTML (fichier autonome, non modifié sur disque) ---
+// On n'en garde que le <style> de l'en-tête et le contenu du <body>, pour l'afficher
+// à l'intérieur de la page Ianseo. Attention : la librairie xlsx.js embarquée contient
+// elle-même les textes "<body>" et "</body>" dans une chaîne JS : on prend donc la
+// PREMIÈRE balise <body ...> (la vraie, avant les scripts) et la DERNIÈRE </body>.
+$ToolHtml  = file_get_contents(INSCRIPTARC_MODULE_DIR . '/generateur_import_ianseo_v2.html');
+$ToolStyle = '';
+if (preg_match('#<style>.*?</style>#s', $ToolHtml, $m)) {
+    $ToolStyle = $m[0];
+}
+$BodyStart = preg_match('#<body[^>]*>#', $ToolHtml, $m, PREG_OFFSET_CAPTURE) ? $m[0][1] + strlen($m[0][0]) : 0;
+$BodyEnd   = strrpos($ToolHtml, '</body>');
+$ToolBody  = substr($ToolHtml, $BodyStart, ($BodyEnd !== false ? $BodyEnd : strlen($ToolHtml)) - $BodyStart);
 
-header('Content-Type: text/html; charset=utf-8');
-echo $ToolHtml;
+$PAGE_TITLE = 'Import Inscriptarc';
+include('Common/Templates/head.php');
+
+echo $ToolStyle;
+echo $BannerHtml;
+echo '<script>window.INSCRIPTARC_IANSEO = '
+    . json_encode($ImportConfig, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE)
+    . ';</script>';
+echo $ToolBody;
+
+include('Common/Templates/tail.php');

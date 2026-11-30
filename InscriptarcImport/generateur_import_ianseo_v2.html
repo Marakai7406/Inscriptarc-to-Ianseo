@@ -6,49 +6,57 @@
 
 <title>Inscriptarc to Ianseo</title>
 <style>
-:root{--bg:#F0F8FF;--ink:#16263a;--muted:#5b6b7a;--line:#cfd8d3;--card:#fff;--gold:#ffdc13;--red:#ff222d;--ok:#1d6b3a}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:#048;font:16px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
-main{max-width:980px;margin:0 auto;padding:32px 20px 56px}
-h1{font-size:1.7rem;margin:0 0 4px;letter-spacing:-.01em}
-p.lead{margin:0 0 24px;color:var(--muted)}
-.drops{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-@media(max-width:720px){.drops{grid-template-columns:1fr}}
-.drop{display:flex;align-items:center;gap:18px;padding:20px;background:var(--card);border:2px dashed var(--ink);border-radius:6px;cursor:pointer}
-.drop:hover,.drop.over,.drop:focus-visible{border-color:var(--gold);outline:3px solid var(--gold);outline-offset:2px}
-.drop.done{border-style:solid;border-color:var(--ok)}
+/* Tous les styles sont limités à #insc-app : dans Ianseo, l'outil s'affiche
+   à l'intérieur de la page Ianseo (menu, en-tête) sans modifier son apparence. */
+body.insc-standalone{margin:0;background:#F0F8FF}
+#insc-app{--bg:#F0F8FF;--ink:#16263a;--muted:#5b6b7a;--line:#cfd8d3;--card:#fff;--gold:#ffdc13;--red:#ff222d;--ok:#1d6b3a;
+ max-width:980px;margin:0 auto;padding:32px 20px 56px;background:var(--bg);color:#048;font:16px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;text-align:left}
+#insc-app *{box-sizing:border-box}
+#insc-app h1{font-size:1.7rem;margin:0 0 4px;letter-spacing:-.01em;color:#048}
+#insc-app p.lead{margin:0 0 24px;color:var(--muted)}
+#insc-app .drops{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:720px){#insc-app .drops{grid-template-columns:1fr}}
+#insc-app .drop{display:flex;align-items:center;gap:18px;padding:20px;background:var(--card);border:2px dashed var(--ink);border-radius:6px;cursor:pointer}
+#insc-app .drop:hover,#insc-app .drop.over,#insc-app .drop:focus-visible{border-color:var(--gold);outline:3px solid var(--gold);outline-offset:2px}
+#insc-app .drop.done{border-style:solid;border-color:var(--ok)}
 
-.face{flex:none;width:64px;height:64px;border-radius:50%;
+#insc-app .face{flex:none;width:64px;height:64px;border-radius:50%;
  background:radial-gradient(circle,var(--gold) 0 12%,#fff 12% 14%,var(--gold) 14% 28%,#fff 28% 30%,#ff222d 30% 44%,#fff 44% 46%,#00bcf0 46% 60%,#fff 60% 62%,#000 62% 76%,#fff 76% 78%,#fff 78%);
  box-shadow:0 0 0 2px var(--ink)}
 
-.drop strong{display:block;word-break:break-all}
-.drop span{color:var(--muted);font-size:.92rem}
-input[type=file]{display:none}
-fieldset{margin:20px 0;padding:16px 18px;border:1px solid var(--line);border-radius:6px;background:var(--card)}
-legend{padding:0 6px;font-weight:600}
-.opts{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content: space-evenly;}
-label{display:flex;align-items:center;gap:8px}
-input[type=text]{width:3.5em;padding:5px 8px;border:1px solid var(--ink);border-radius:4px;font:inherit}
-select{padding:5px 8px;border:1px solid var(--ink);border-radius:4px;font:inherit;background:#fff;max-width:14em}
-input[type=checkbox]{width:18px;height:18px;accent-color:var(--ink)}
-.hint{margin:10px 0 0;font-size:.9rem;color:var(--muted)}
-[hidden]{display:none!important}
-.summary{padding:12px 16px;border-left:6px solid var(--ok);background:var(--card);margin-bottom:12px;font-weight:600}
-.warn{padding:12px 16px;border-left:6px solid var(--red);background:#fdf0ee;margin-bottom:12px}
-.warn ul{margin:6px 0 10px;padding-left:20px}
-textarea{width:100%;height:300px;padding:12px;border:1px solid var(--ink);border-radius:4px;background:#fff;font:13px/1.5 Consolas,"Cascadia Mono",Menlo,monospace;white-space:pre;overflow:auto;resize:vertical}
-.actions{display:flex;gap:12px;margin-top:12px;flex-wrap:wrap}
-button{padding:10px 18px;border:2px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);font:600 1rem inherit;font-family:inherit;cursor:pointer}
-button.primary{background:var(--ink);color:#fff}
-button:hover{background:var(--gold);color:var(--ink)}
-button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.err{color:var(--red);font-weight:600}
+#insc-app .drop strong{display:block;word-break:break-all}
+#insc-app .drop span{color:var(--muted);font-size:.92rem}
+#insc-app input[type=file]{display:none}
+#insc-app fieldset{margin:20px 0;padding:16px 18px;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+#insc-app legend{padding:0 6px;font-weight:600}
+#insc-app .opts{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-evenly}
+#insc-app .opts.left{justify-content:flex-start}
+#insc-app label{display:flex;align-items:center;gap:8px}
+#insc-app input[type=text]{width:3.5em;padding:5px 8px;border:1px solid var(--ink);border-radius:4px;font:inherit}
+#insc-app select{padding:5px 8px;border:1px solid var(--ink);border-radius:4px;font:inherit;background:#fff;max-width:14em}
+#insc-app select.wide{max-width:100%;min-width:20em}
+#insc-app input[type=checkbox]{width:18px;height:18px;accent-color:var(--ink)}
+#insc-app .hint{margin:10px 0 0;font-size:.9rem;color:var(--muted)}
+#insc-app [hidden]{display:none!important}
+#insc-app .summary{padding:12px 16px;border-left:6px solid var(--ok);background:var(--card);margin-bottom:12px;font-weight:600}
+#insc-app .warn{padding:12px 16px;border-left:6px solid var(--red);background:#fdf0ee;margin-bottom:12px}
+#insc-app .warn ul{margin:6px 0 10px;padding-left:20px}
+#insc-app .note{padding:10px 14px;border-left:6px solid #c98a00;background:#fff8e6;margin:12px 0 0}
+#insc-app textarea{width:100%;height:300px;padding:12px;border:1px solid var(--ink);border-radius:4px;background:#fff;font:13px/1.5 Consolas,"Cascadia Mono",Menlo,monospace;white-space:pre;overflow:auto;resize:vertical}
+#insc-app .actions{display:flex;gap:12px;margin-top:12px;flex-wrap:wrap;align-items:center}
+#insc-app button{padding:10px 18px;border:2px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);font-weight:600;font-size:1rem;font-family:inherit;cursor:pointer}
+#insc-app button.primary{background:var(--ink);color:#fff}
+#insc-app button:hover:not(:disabled){background:var(--gold);color:var(--ink)}
+#insc-app button:disabled{opacity:.45;cursor:not-allowed}
+#insc-app button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#insc-app .err{color:var(--red);font-weight:600}
+#insc-app .tour{font-weight:600;color:var(--ink)}
+#insc-app #impResult{margin-top:16px;overflow-x:auto}
 </style>
 </head>
 
-<body>
-<main>
+<body class="insc-standalone">
+<main id="insc-app">
 <h1>Import Inscriptarc avec blasons pour Ianseo</h1><br>
 
 <p class="lead"><b>1. Téléchargez depuis INSCRIPTARC</b> le fichier CSV "Export pour I@nseo" et le fichier XLS  du  "Module d'export personnalisé" (cochez à minima les cases licence, numéro départ, arme et trispot).<br>
@@ -87,17 +95,36 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
     <label>Séparateur csv<input type="text" id="sep" value=";" maxlength="1"></label>
     <label><input type="checkbox" id="nodepart">Sans numéro de départ (lignes ##TARGET## à 5 champs)</label>
   </div>
-  <p class="hint">Le 6ᵉ champ (départ) demande le fichier Ianseo <code>ListLoad_corrige.php</code> modifié ; sinon cochez « Sans numéro de départ », attention, vous ne pourrez pas gérer dans ce cas un concours avec plusieurs inscriptions pour un même archer.</p>
+  <p class="hint">Le 6ᵉ champ (départ) nécessite le correctif de <code>Partecipants/ListLoad.php</code> d'Ianseo (proposé automatiquement par le module) ; sinon cochez « Sans numéro de départ », attention, vous ne pourrez pas gérer dans ce cas un concours avec plusieurs inscriptions pour un même archer.</p>
 </fieldset>
 
 <section id="result" hidden>
   <div class="summary" id="summary"></div>
   <div class="warn" id="warn" hidden></div>
   <textarea id="out" readonly spellcheck="false" aria-label="Fichier généré"></textarea>
-  <div class="actions">
+  <div class="actions" id="fileActions">
     <button class="primary" id="dl">TÉLÉCHARGER LE FICHIER .CSV</button>
     <button id="copy">Copier le contenu</button>
   </div>
+
+  <fieldset id="impPanel" hidden>
+    <legend>Importer dans Ianseo</legend>
+    <div class="opts left">
+      <label>Concours<select id="impTour" class="wide"></select></label>
+    </div>
+    <p class="hint">Changer de concours l'ouvre dans Ianseo puis recharge cette page (les fichiers devront être déposés à nouveau).</p>
+    <div class="opts left" style="margin-top:12px">
+      <label><input type="checkbox" id="impOverwrite" checked>Écraser les archers existants</label>
+      <label><input type="checkbox" id="impDelete">Supprimer les archers précédents</label>
+      <label><input type="checkbox" id="impNoTeam">Ne pas mettre à jour les équipes</label>
+    </div>
+    <div class="actions">
+      <button class="primary" id="impBtn" disabled>IMPORTER DANS IANSEO</button>
+      <span id="impState"></span>
+    </div>
+    <p class="note" id="impBlock" hidden></p>
+    <div id="impResult"></div>
+  </fieldset>
 </section>
 <p class="err" id="fatal"></p>
 </main>
@@ -119,16 +146,23 @@ T=Gr(p[0],false);k=p.index+p[0].length}break;case"s":break;case"database-range":
 if(xr(e,"index.xml"))throw new Error("Unsupported NUMBERS 09 file");throw new Error("Unsupported ZIP file")}var a=Nr(e);var n=Kn(Or(e,"[Content_Types].xml"));var i=false;var s,f;if(n.workbooks.length===0){f="xl/workbook.xml";if(Rr(e,f,true))n.workbooks.push(f)}if(n.workbooks.length===0){f="xl/workbook.bin";if(!Rr(e,f,true))throw new Error("Could not find workbook");n.workbooks.push(f);i=true}if(n.workbooks[0].slice(-3)=="bin")i=true;var o={};var c={};if(!r.bookSheets&&!r.bookProps){Cd=[];if(n.sst)try{Cd=Tm(Rr(e,jg(n.sst)),n.sst,r)}catch(l){if(r.WTF)throw l}if(r.cellStyles&&n.themes.length)o=km(Or(e,n.themes[0].replace(/^\//,""),true)||"",n.themes[0],r);if(n.style)c=wm(Rr(e,jg(n.style)),n.style,o,r)}n.links.map(function(t){try{var a=Qn(Or(e,Zn(jg(t))),t);return Sm(Rr(e,jg(t)),a,t,r)}catch(n){}});var u=vm(Rr(e,jg(n.workbooks[0])),n.workbooks[0],r);var h={},d="";if(n.coreprops.length){d=Rr(e,jg(n.coreprops[0]),true);if(d)h=ui(d);if(n.extprops.length!==0){d=Rr(e,jg(n.extprops[0]),true);if(d)bi(d,h,r)}}var v={};if(!r.bookSheets||r.bookProps){if(n.custprops.length!==0){d=Or(e,jg(n.custprops[0]),true);if(d)v=ki(d,r)}}var p={};if(r.bookSheets||r.bookProps){if(u.Sheets)s=u.Sheets.map(function I(e){return e.name});else if(h.Worksheets&&h.SheetNames.length>0)s=h.SheetNames;if(r.bookProps){p.Props=h;p.Custprops=v}if(r.bookSheets&&typeof s!=="undefined")p.SheetNames=s;if(r.bookSheets?p.SheetNames:r.bookProps)return p}s={};var m={};if(r.bookDeps&&n.calcchain)m=ym(Rr(e,jg(n.calcchain)),n.calcchain,r);var b=0;var g={};var w,k;{var T=u.Sheets;h.Worksheets=T.length;h.SheetNames=[];for(var E=0;E!=T.length;++E){h.SheetNames[E]=T[E].name}}var y=i?"bin":"xml";var S=n.workbooks[0].lastIndexOf("/");var _=(n.workbooks[0].slice(0,S+1)+"_rels/"+n.workbooks[0].slice(S+1)+".rels").replace(/^\//,"");if(!xr(e,_))_="xl/_rels/workbook."+y+".rels";var A=Qn(Or(e,_,true),_.replace(/_rels.*/,"s5s"));if((n.metadata||[]).length>=1){r.xlmeta=_m(Rr(e,jg(n.metadata[0])),n.metadata[0],r)}if((n.people||[]).length>=1){r.people=lu(Rr(e,jg(n.people[0])),r)}if(A)A=Vg(A,u.Sheets);var x=Rr(e,"xl/worksheets/sheet.xml",true)?1:0;e:for(b=0;b!=h.Worksheets;++b){var C="sheet";if(A&&A[b]){w="xl/"+A[b][1].replace(/[\/]?xl\//,"");if(!xr(e,w))w=A[b][1];if(!xr(e,w))w=_.replace(/_rels\/.*$/,"")+A[b][1];C=A[b][2]}else{w="xl/worksheets/sheet"+(b+1-x)+"."+y;w=w.replace(/sheet0\./,"sheet.")}k=w.replace(/^(.*)(\/)([^\/]*)$/,"$1/_rels/$3.rels");if(r&&r.sheets!=null)switch(typeof r.sheets){case"number":if(b!=r.sheets)continue e;break;case"string":if(h.SheetNames[b].toLowerCase()!=r.sheets.toLowerCase())continue e;break;default:if(Array.isArray&&Array.isArray(r.sheets)){var R=false;for(var O=0;O!=r.sheets.length;++O){if(typeof r.sheets[O]=="number"&&r.sheets[O]==b)R=1;if(typeof r.sheets[O]=="string"&&r.sheets[O].toLowerCase()==h.SheetNames[b].toLowerCase())R=1}if(!R)continue e};}Gg(e,w,k,h.SheetNames[b],b,g,s,C,r,u,o,c)}p={Directory:n,Workbook:u,Props:h,Custprops:v,Deps:m,Sheets:s,SheetNames:h.SheetNames,Strings:Cd,Styles:c,Themes:o,SSF:gr(X)};if(r&&r.bookFiles){if(e.files){p.keys=a;p.files=e.files}else{p.keys=[];p.files={};e.FullPaths.forEach(function(r,t){r=r.replace(/^Root Entry[\/]/,"");p.keys.push(r);p.files[r]=e.FileIndex[t]})}}if(r&&r.bookVBA){if(n.vba.length>0)p.vbaraw=Rr(e,jg(n.vba[0]),true);else if(n.defaults&&n.defaults.bin===gu)p.vbaraw=Rr(e,"xl/vbaProject.bin",true)}return p}function $g(e,r){var t=r||{};var a="Workbook",n=Ke.find(e,a);try{a="/!DataSpaces/Version";n=Ke.find(e,a);if(!n||!n.content)throw new Error("ECMA-376 Encrypted file missing "+a);Ko(n.content);a="/!DataSpaces/DataSpaceMap";n=Ke.find(e,a);if(!n||!n.content)throw new Error("ECMA-376 Encrypted file missing "+a);var i=qo(n.content);if(i.length!==1||i[0].comps.length!==1||i[0].comps[0].t!==0||i[0].name!=="StrongEncryptionDataSpace"||i[0].comps[0].v!=="EncryptedPackage")throw new Error("ECMA-376 Encrypted file bad "+a);a="/!DataSpaces/DataSpaceInfo/StrongEncryptionDataSpace";n=Ke.find(e,a);if(!n||!n.content)throw new Error("ECMA-376 Encrypted file missing "+a);var s=Zo(n.content);if(s.length!=1||s[0]!="StrongEncryptionTransform")throw new Error("ECMA-376 Encrypted file bad "+a);a="/!DataSpaces/TransformInfo/StrongEncryptionTransform/!Primary";n=Ke.find(e,a);if(!n||!n.content)throw new Error("ECMA-376 Encrypted file missing "+a);ec(n.content)}catch(f){}a="/EncryptionInfo";n=Ke.find(e,a);if(!n||!n.content)throw new Error("ECMA-376 Encrypted file missing "+a);var o=ac(n.content);a="/EncryptedPackage";n=Ke.find(e,a);if(!n||!n.content)throw new Error("ECMA-376 Encrypted file missing "+a);if(o[0]==4&&typeof decrypt_agile!=="undefined")return decrypt_agile(o[1],n.content,t.password||"",t);if(o[0]==2&&typeof decrypt_std76!=="undefined")return decrypt_std76(o[1],n.content,t.password||"",t);throw new Error("File is password-protected")}function Yg(e,r){if(r.bookType=="ods")return tg(e,r);if(r.bookType=="numbers")return Ug(e,r);if(r.bookType=="xlsb")return Kg(e,r);return Jg(e,r)}function Kg(e,r){au=1024;if(e&&!e.SSF){e.SSF=gr(X)}if(e&&e.SSF){ze();He(e.SSF);r.revssf=nr(e.SSF);r.revssf[e.SSF[65535]]=0;r.ssf=e.SSF}r.rels={};r.wbrels={};r.Strings=[];r.Strings.Count=0;r.Strings.Unique=0;if(Od)r.revStrings=new Map;else{r.revStrings={};r.revStrings.foo=[];delete r.revStrings.foo}var t=r.bookType=="xlsb"?"bin":"xml";var a=Tu.indexOf(r.bookType)>-1;var n=Yn();Hg(r=r||{});var i=Dr();var s="",f=0;r.cellXfs=[];Dd(r.cellXfs,{},{revssf:{General:0}});if(!e.Props)e.Props={};s="docProps/core.xml";Fr(i,s,di(e.Props,r));n.coreprops.push(s);ri(r.rels,2,s,qn.CORE_PROPS);s="docProps/app.xml";if(e.Props&&e.Props.SheetNames){}else if(!e.Workbook||!e.Workbook.Sheets)e.Props.SheetNames=e.SheetNames;else{var o=[];for(var c=0;c<e.SheetNames.length;++c)if((e.Workbook.Sheets[c]||{}).Hidden!=2)o.push(e.SheetNames[c]);e.Props.SheetNames=o}e.Props.Worksheets=e.Props.SheetNames.length;Fr(i,s,gi(e.Props,r));n.extprops.push(s);ri(r.rels,3,s,qn.EXT_PROPS);if(e.Custprops!==e.Props&&rr(e.Custprops||{}).length>0){s="docProps/custom.xml";Fr(i,s,Ti(e.Custprops,r));n.custprops.push(s);ri(r.rels,4,s,qn.CUST_PROPS)}for(f=1;f<=e.SheetNames.length;++f){var l={"!id":{}};var u=e.Sheets[e.SheetNames[f-1]];var h=(u||{})["!type"]||"sheet";switch(h){case"chart":;default:s="xl/worksheets/sheet"+f+"."+t;Fr(i,s,xm(f-1,s,r,e,l));n.sheets.push(s);ri(r.wbrels,-1,"worksheets/sheet"+f+"."+t,qn.WS[0]);}if(u){var d=u["!comments"];var v=false;var p="";if(d&&d.length>0){p="xl/comments"+f+"."+t;Fr(i,p,Im(d,p,r));n.comments.push(p);ri(l,-1,"../comments"+f+"."+t,qn.CMNT);v=true}if(u["!legacy"]){if(v)Fr(i,"xl/drawings/vmlDrawing"+f+".vml",nu(f,u["!comments"]))}delete u["!comments"];delete u["!legacy"]}if(l["!id"].rId1)Fr(i,Zn(s),ei(l))}if(r.Strings!=null&&r.Strings.length>0){s="xl/sharedStrings."+t;Fr(i,s,Om(r.Strings,s,r));n.strs.push(s);ri(r.wbrels,-1,"sharedStrings."+t,qn.SST)}s="xl/workbook."+t;Fr(i,s,Am(e,s,r));n.workbooks.push(s);ri(r.rels,1,s,qn.WB);s="xl/theme/theme1.xml";Fr(i,s,Il(e.Themes,r));n.themes.push(s);ri(r.wbrels,-1,"theme/theme1.xml",qn.THEME);s="xl/styles."+t;Fr(i,s,Rm(e,s,r));n.styles.push(s);ri(r.wbrels,-1,"styles."+t,qn.STY);if(e.vbaraw&&a){s="xl/vbaProject.bin";Fr(i,s,e.vbaraw);n.vba.push(s);ri(r.wbrels,-1,"vbaProject.bin",qn.VBA)}s="xl/metadata."+t;Fr(i,s,Nm(s));n.metadata.push(s);ri(r.wbrels,-1,"metadata."+t,qn.XLMETA);Fr(i,"[Content_Types].xml",Jn(n,r));Fr(i,"_rels/.rels",ei(r.rels));Fr(i,"xl/_rels/workbook."+t+".rels",ei(r.wbrels));delete r.revssf;delete r.ssf;return i}function Jg(e,r){au=1024;if(e&&!e.SSF){e.SSF=gr(X)}if(e&&e.SSF){ze();He(e.SSF);r.revssf=nr(e.SSF);r.revssf[e.SSF[65535]]=0;r.ssf=e.SSF}r.rels={};r.wbrels={};r.Strings=[];r.Strings.Count=0;r.Strings.Unique=0;if(Od)r.revStrings=new Map;else{r.revStrings={};r.revStrings.foo=[];delete r.revStrings.foo}var t="xml";var a=Tu.indexOf(r.bookType)>-1;var n=Yn();Hg(r=r||{});var i=Dr();var s="",f=0;r.cellXfs=[];Dd(r.cellXfs,{},{revssf:{General:0}});if(!e.Props)e.Props={};s="docProps/core.xml";Fr(i,s,di(e.Props,r));n.coreprops.push(s);ri(r.rels,2,s,qn.CORE_PROPS);s="docProps/app.xml";if(e.Props&&e.Props.SheetNames){}else if(!e.Workbook||!e.Workbook.Sheets)e.Props.SheetNames=e.SheetNames;else{var o=[];for(var c=0;c<e.SheetNames.length;++c)if((e.Workbook.Sheets[c]||{}).Hidden!=2)o.push(e.SheetNames[c]);e.Props.SheetNames=o}e.Props.Worksheets=e.Props.SheetNames.length;Fr(i,s,gi(e.Props,r));n.extprops.push(s);ri(r.rels,3,s,qn.EXT_PROPS);if(e.Custprops!==e.Props&&rr(e.Custprops||{}).length>0){s="docProps/custom.xml";Fr(i,s,Ti(e.Custprops,r));n.custprops.push(s);ri(r.rels,4,s,qn.CUST_PROPS)}var l=["SheetJ5"];r.tcid=0;for(f=1;f<=e.SheetNames.length;++f){var u={"!id":{}};var h=e.Sheets[e.SheetNames[f-1]];var d=(h||{})["!type"]||"sheet";switch(d){case"chart":;default:s="xl/worksheets/sheet"+f+"."+t;Fr(i,s,pv(f-1,r,e,u));n.sheets.push(s);ri(r.wbrels,-1,"worksheets/sheet"+f+"."+t,qn.WS[0]);}if(h){var v=h["!comments"];var p=false;var m="";if(v&&v.length>0){var b=false;v.forEach(function(e){e[1].forEach(function(e){if(e.T==true)b=true})});if(b){m="xl/threadedComments/threadedComment"+f+"."+t;Fr(i,m,cu(v,l,r));n.threadedcomments.push(m);ri(u,-1,"../threadedComments/threadedComment"+f+"."+t,qn.TCMNT)}m="xl/comments"+f+"."+t;Fr(i,m,fu(v,r));n.comments.push(m);ri(u,-1,"../comments"+f+"."+t,qn.CMNT);p=true}if(h["!legacy"]){if(p)Fr(i,"xl/drawings/vmlDrawing"+f+".vml",nu(f,h["!comments"]))}delete h["!comments"];delete h["!legacy"]}if(u["!id"].rId1)Fr(i,Zn(s),ei(u))}if(r.Strings!=null&&r.Strings.length>0){s="xl/sharedStrings."+t;Fr(i,s,Ho(r.Strings,r));n.strs.push(s);ri(r.wbrels,-1,"sharedStrings."+t,qn.SST)}s="xl/workbook."+t;Fr(i,s,rm(e,r));n.workbooks.push(s);ri(r.rels,1,s,qn.WB);s="xl/theme/theme1.xml";Fr(i,s,Il(e.Themes,r));n.themes.push(s);ri(r.wbrels,-1,"theme/theme1.xml",qn.THEME);s="xl/styles."+t;Fr(i,s,$c(e,r));n.styles.push(s);ri(r.wbrels,-1,"styles."+t,qn.STY);if(e.vbaraw&&a){s="xl/vbaProject.bin";Fr(i,s,e.vbaraw);n.vba.push(s);ri(r.wbrels,-1,"vbaProject.bin",qn.VBA)}s="xl/metadata."+t;Fr(i,s,Jl());n.metadata.push(s);ri(r.wbrels,-1,"metadata."+t,qn.XLMETA);if(l.length>1){s="xl/persons/person.xml";Fr(i,s,uu(l,r));n.people.push(s);ri(r.wbrels,-1,"persons/person.xml",qn.PEOPLE)}Fr(i,"[Content_Types].xml",Jn(n,r));Fr(i,"_rels/.rels",ei(r.rels));Fr(i,"xl/_rels/workbook."+t+".rels",ei(r.wbrels));delete r.revssf;delete r.ssf;return i}function qg(e,r){var t="";switch((r||{}).type||"base64"){case"buffer":return[e[0],e[1],e[2],e[3],e[4],e[5],e[6],e[7]];case"base64":t=k(e.slice(0,12));break;case"binary":t=e;break;case"array":return[e[0],e[1],e[2],e[3],e[4],e[5],e[6],e[7]];default:throw new Error("Unrecognized type "+(r&&r.type||"undefined"));}return[t.charCodeAt(0),t.charCodeAt(1),t.charCodeAt(2),t.charCodeAt(3),t.charCodeAt(4),t.charCodeAt(5),t.charCodeAt(6),t.charCodeAt(7)]}function Zg(e,r){if(Ke.find(e,"EncryptedPackage"))return $g(e,r);return vb(e,r)}function Qg(e,r){var t,a=e;var n=r||{};if(!n.type)n.type=T&&Buffer.isBuffer(e)?"buffer":"base64";t=Pr(a,n);return Xg(t,n)}function ew(e,r){var t=0;e:while(t<e.length)switch(e.charCodeAt(t)){case 10:;case 13:;case 32:++t;break;case 60:return jm(e.slice(t),r);default:break e;}return Ao.to_workbook(e,r)}function rw(e,r){var t="",a=qg(e,r);switch(r.type){case"base64":t=k(e);break;case"binary":t=e;break;case"buffer":t=e.toString("binary");break;case"array":t=br(e);break;default:throw new Error("Unrecognized type "+r.type);}if(a[0]==239&&a[1]==187&&a[2]==191)t=ct(t);r.type="binary";return ew(t,r)}function tw(e,r){var t=e;if(r.type=="base64")t=k(t);t=a.utils.decode(1200,t.slice(2),"str");r.type="binary";return ew(t,r)}function aw(e){return!e.match(/[^\x00-\x7F]/)?e:lt(e)}function nw(e,r,t,a){if(a){t.type="string";return Ao.to_workbook(e,t)}return Ao.to_workbook(r,t)}function iw(e,r){c();var t=r||{};if(typeof ArrayBuffer!=="undefined"&&e instanceof ArrayBuffer)return iw(new Uint8Array(e),(t=gr(t),t.type="array",t));if(typeof Uint8Array!=="undefined"&&e instanceof Uint8Array&&!t.type)t.type=typeof Deno!=="undefined"?"buffer":"array";var a=e,n=[0,0,0,0],i=false;if(t.cellStyles){t.cellNF=true;t.sheetStubs=true}Rd={};if(t.dateNF)Rd.dateNF=t.dateNF;if(!t.type)t.type=T&&Buffer.isBuffer(e)?"buffer":"base64";if(t.type=="file"){t.type=T?"buffer":"binary";a=er(e);if(typeof Uint8Array!=="undefined"&&!T)t.type="array"}if(t.type=="string"){i=true;t.type="binary";t.codepage=65001;a=aw(e)}if(t.type=="array"&&typeof Uint8Array!=="undefined"&&e instanceof Uint8Array&&typeof ArrayBuffer!=="undefined"){var s=new ArrayBuffer(3),f=new Uint8Array(s);f.foo="bar";if(!f.foo){t=gr(t);t.type="array";return iw(R(a),t)}}switch((n=qg(a,t))[0]){case 208:if(n[1]===207&&n[2]===17&&n[3]===224&&n[4]===161&&n[5]===177&&n[6]===26&&n[7]===225)return Zg(Ke.read(a,t),t);break;case 9:if(n[1]<=8)return vb(a,t);break;case 60:return jm(a,t);case 73:if(n[1]===73&&n[2]===42&&n[3]===0)throw new Error("TIFF Image File is not a spreadsheet");if(n[1]===68)return xo(a,t);break;case 84:if(n[1]===65&&n[2]===66&&n[3]===76)return So.to_workbook(a,t);break;case 80:return n[1]===75&&n[2]<9&&n[3]<9?Qg(a,t):nw(e,a,t,i);case 239:return n[3]===60?jm(a,t):nw(e,a,t,i);case 255:if(n[1]===254){return tw(a,t)}else if(n[1]===0&&n[2]===2&&n[3]===0)return Co.to_workbook(a,t);break;case 0:if(n[1]===0){if(n[2]>=2&&n[3]===0)return Co.to_workbook(a,t);if(n[2]===0&&(n[3]===8||n[3]===9))return Co.to_workbook(a,t)}break;case 3:;case 131:;case 139:;case 140:return Eo.to_workbook(a,t);case 123:if(n[1]===92&&n[2]===114&&n[3]===116)return mc.to_workbook(a,t);break;case 10:;case 13:;case 32:return rw(a,t);case 137:if(n[1]===80&&n[2]===78&&n[3]===71)throw new Error("PNG Image File is not a spreadsheet");break;}if(To.indexOf(n[0])>-1&&n[2]<=12&&n[3]<=31)return Eo.to_workbook(a,t);return nw(e,a,t,i)}function sw(e,r){var t=r||{};t.type="file";return iw(e,t)}function fw(e,r){switch(r.type){case"base64":;case"binary":break;case"buffer":;case"array":r.type="";break;case"file":return Qe(r.file,Ke.write(e,{type:T?"buffer":""}));case"string":throw new Error("'string' output type invalid for '"+r.bookType+"' files");default:throw new Error("Unrecognized type "+r.type);}return Ke.write(e,r)}function ow(e,r){var t=gr(r||{});var a=Yg(e,t);return lw(a,t)}function cw(e,r){var t=gr(r||{});var a=Jg(e,t);return lw(a,t)}function lw(e,r){var t={};var a=T?"nodebuffer":typeof Uint8Array!=="undefined"?"array":"string";if(r.compression)t.compression="DEFLATE";if(r.password)t.type=a;else switch(r.type){case"base64":t.type="base64";break;case"binary":t.type="string";break;case"string":throw new Error("'string' output type invalid for '"+r.bookType+"' files");case"buffer":;case"file":t.type=a;break;default:throw new Error("Unrecognized type "+r.type);}var n=e.FullPaths?Ke.write(e,{fileType:"zip",type:{nodebuffer:"buffer",string:"binary"}[t.type]||t.type,compression:!!r.compression}):e.generate(t);if(typeof Deno!=="undefined"){if(typeof n=="string"){if(r.type=="binary"||r.type=="base64")return n;n=new Uint8Array(A(n))}}if(r.password&&typeof encrypt_agile!=="undefined")return fw(encrypt_agile(n,r.password),r);if(r.type==="file")return Qe(r.file,n);return r.type=="string"?ct(n):n}function uw(e,r){var t=r||{};var a=pb(e,t);return fw(a,t)}function hw(e,r,t){if(!t)t="";var a=t+e;switch(r.type){case"base64":return w(lt(a));case"binary":return lt(a);case"string":return e;case"file":return Qe(r.file,a,"utf8");case"buffer":{if(T)return E(a,"utf8");else if(typeof TextEncoder!=="undefined")return(new TextEncoder).encode(a);else return hw(a,{type:"binary"}).split("").map(function(e){return e.charCodeAt(0)})};}throw new Error("Unrecognized type "+r.type)}function dw(e,r){switch(r.type){case"base64":return w(e);case"binary":return e;case"string":return e;case"file":return Qe(r.file,e,"binary");case"buffer":{if(T)return E(e,"binary");else return e.split("").map(function(e){return e.charCodeAt(0)})};}throw new Error("Unrecognized type "+r.type)}function vw(e,r){switch(r.type){case"string":;case"base64":;case"binary":var t="";for(var a=0;a<e.length;++a)t+=String.fromCharCode(e[a]);return r.type=="base64"?w(t):r.type=="string"?ct(t):t;case"file":return Qe(r.file,e);case"buffer":return e;default:throw new Error("Unrecognized type "+r.type);}}function pw(e,r){c();Zp(e);var t=gr(r||{});if(t.cellStyles){t.cellNF=true;t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=pw(e,t);t.type="array";return A(a)}return cw(e,t)}function mw(e,r){c();Zp(e);var t=gr(r||{});if(t.cellStyles){t.cellNF=true;t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=mw(e,t);t.type="array";return A(a)}var n=0;if(t.sheet){if(typeof t.sheet=="number")n=t.sheet;else n=e.SheetNames.indexOf(t.sheet);if(!e.SheetNames[n])throw new Error("Sheet not found: "+t.sheet+" : "+typeof t.sheet)}switch(t.bookType||"xlsb"){case"xml":;case"xlml":return hw(nb(e,t),t);case"slk":;case"sylk":return hw(yo.from_sheet(e.Sheets[e.SheetNames[n]],t),t);case"htm":;case"html":return hw(Vb(e.Sheets[e.SheetNames[n]],t),t);case"txt":return dw(Aw(e.Sheets[e.SheetNames[n]],t),t);case"csv":return hw(_w(e.Sheets[e.SheetNames[n]],t),t,"\ufeff");case"dif":return hw(So.from_sheet(e.Sheets[e.SheetNames[n]],t),t);case"dbf":return vw(Eo.from_sheet(e.Sheets[e.SheetNames[n]],t),t);case"prn":return hw(Ao.from_sheet(e.Sheets[e.SheetNames[n]],t),t);case"rtf":return hw(mc.from_sheet(e.Sheets[e.SheetNames[n]],t),t);case"eth":return hw(_o.from_sheet(e.Sheets[e.SheetNames[n]],t),t);case"fods":return hw(tg(e,t),t);case"wk1":return vw(Co.sheet_to_wk1(e.Sheets[e.SheetNames[n]],t),t);case"wk3":return vw(Co.book_to_wk3(e,t),t);case"biff2":if(!t.biff)t.biff=2;case"biff3":if(!t.biff)t.biff=3;case"biff4":if(!t.biff)t.biff=4;return vw(Lb(e,t),t);case"biff5":if(!t.biff)t.biff=5;case"biff8":;case"xla":;case"xls":if(!t.biff)t.biff=8;return uw(e,t);case"xlsx":;case"xlsm":;case"xlam":;case"xlsb":;case"numbers":;case"ods":return ow(e,t);default:throw new Error("Unrecognized bookType |"+t.bookType+"|");}}function bw(e){if(e.bookType)return;var r={xls:"biff8",htm:"html",slk:"sylk",socialcalc:"eth",Sh33tJS:"WTF"};var t=e.file.slice(e.file.lastIndexOf(".")).toLowerCase();if(t.match(/^\.[a-z]+$/))e.bookType=t.slice(1);e.bookType=r[e.bookType]||e.bookType}function gw(e,r,t){var a=t||{};a.type="file";a.file=r;bw(a);return mw(e,a)}function ww(e,r,t){var a=t||{};a.type="file";a.file=r;bw(a);return pw(e,a)}function kw(e,r,t,a){var n=t||{};n.type="file";n.file=e;bw(n);n.type="buffer";var i=a;if(!(i instanceof Function))i=t;return Je.writeFile(e,mw(r,n),i)}function Tw(e,r,t,a,n,i,s,f){var o=Ta(t);var c=f.defval,l=f.raw||!Object.prototype.hasOwnProperty.call(f,"raw");var u=true;var h=n===1?[]:{};if(n!==1){if(Object.defineProperty)try{Object.defineProperty(h,"__rowNum__",{value:t,enumerable:false})}catch(d){h.__rowNum__=t}else h.__rowNum__=t}if(!s||e[t])for(var v=r.s.c;v<=r.e.c;++v){var p=s?e[t][v]:e[a[v]+o];if(p===undefined||p.t===undefined){if(c===undefined)continue;if(i[v]!=null){h[i[v]]=c}continue}var m=p.v;switch(p.t){case"z":if(m==null)break;continue;case"e":m=m==0?null:void 0;break;case"s":;case"d":;case"b":;case"n":break;default:throw new Error("unrecognized type "+p.t);}if(i[v]!=null){if(m==null){if(p.t=="e"&&m===null)h[i[v]]=null;else if(c!==undefined)h[i[v]]=c;else if(l&&m===null)h[i[v]]=null;else continue}else{h[i[v]]=l&&(p.t!=="n"||p.t==="n"&&f.rawNumbers!==false)?m:Pa(p,m,f)}if(m!=null)u=false}}return{row:h,isempty:u}}function Ew(e,r){if(e==null||e["!ref"]==null)return[];var t={t:"n",v:0},a=0,n=1,i=[],s=0,f="";var o={s:{r:0,c:0},e:{r:0,c:0}};var c=r||{};var l=c.range!=null?c.range:e["!ref"];if(c.header===1)a=1;else if(c.header==="A")a=2;else if(Array.isArray(c.header))a=3;else if(c.header==null)a=0;switch(typeof l){case"string":o=Fa(l);break;case"number":o=Fa(e["!ref"]);o.s.r=l;break;default:o=l;}if(a>0)n=0;var u=Ta(o.s.r);var h=[];var d=[];var v=0,p=0;var m=Array.isArray(e);var b=o.s.r,g=0;var w={};if(m&&!e[b])e[b]=[];var k=c.skipHidden&&e["!cols"]||[];var T=c.skipHidden&&e["!rows"]||[];for(g=o.s.c;g<=o.e.c;++g){if((k[g]||{}).hidden)continue;h[g]=_a(g);t=m?e[b][g]:e[h[g]+u];switch(a){case 1:i[g]=g-o.s.c;break;case 2:i[g]=h[g];break;case 3:i[g]=c.header[g-o.s.c];break;default:if(t==null)t={w:"__EMPTY",t:"s"};f=s=Pa(t,null,c);p=w[s]||0;if(!p)w[s]=1;else{do{f=s+"_"+p++}while(w[f]);w[s]=p;w[f]=1}i[g]=f;}}for(b=o.s.r+n;b<=o.e.r;++b){if((T[b]||{}).hidden)continue;var E=Tw(e,o,b,h,a,i,m,c);if(E.isempty===false||(a===1?c.blankrows!==false:!!c.blankrows))d[v++]=E.row}d.length=v;return d}var yw=/"/g;function Sw(e,r,t,a,n,i,s,f){var o=true;var c=[],l="",u=Ta(t);for(var h=r.s.c;h<=r.e.c;++h){if(!a[h])continue;var d=f.dense?(e[t]||[])[h]:e[a[h]+u];if(d==null)l="";else if(d.v!=null){o=false;l=""+(f.rawNumbers&&d.t=="n"?d.v:Pa(d,null,f));for(var v=0,p=0;v!==l.length;++v)if((p=l.charCodeAt(v))===n||p===i||p===34||f.forceQuotes){l='"'+l.replace(yw,'""')+'"';break}if(l=="ID")l='"ID"'}else if(d.f!=null&&!d.F){o=false;l="="+d.f;if(l.indexOf(",")>=0)l='"'+l.replace(yw,'""')+'"'}else l="";c.push(l)}if(f.blankrows===false&&o)return null;return c.join(s)}function _w(e,r){var t=[];var a=r==null?{}:r;if(e==null||e["!ref"]==null)return"";var n=Fa(e["!ref"]);var i=a.FS!==undefined?a.FS:",",s=i.charCodeAt(0);var f=a.RS!==undefined?a.RS:"\n",o=f.charCodeAt(0);var c=new RegExp((i=="|"?"\\|":i)+"+$");var l="",u=[];a.dense=Array.isArray(e);var h=a.skipHidden&&e["!cols"]||[];var d=a.skipHidden&&e["!rows"]||[];for(var v=n.s.c;v<=n.e.c;++v)if(!(h[v]||{}).hidden)u[v]=_a(v);var p=0;for(var m=n.s.r;m<=n.e.r;++m){if((d[m]||{}).hidden)continue;l=Sw(e,n,m,u,s,o,i,a);if(l==null){continue}if(a.strip)l=l.replace(c,"");if(l||a.blankrows!==false)t.push((p++?f:"")+l)}delete a.dense;return t.join("")}function Aw(e,r){if(!r)r={};r.FS="\t";r.RS="\n";var t=_w(e,r);if(typeof a=="undefined"||r.type=="string")return t;var n=a.utils.encode(1200,t,"str");return String.fromCharCode(255)+String.fromCharCode(254)+n}function xw(e){var r="",t,a="";if(e==null||e["!ref"]==null)return[];var n=Fa(e["!ref"]),i="",s=[],f;var o=[];var c=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=_a(f);for(var l=n.s.r;l<=n.e.r;++l){i=Ta(l);for(f=n.s.c;f<=n.e.c;++f){r=s[f]+i;t=c?(e[l]||[])[f]:e[r];a="";if(t===undefined)continue;else if(t.F!=null){r=t.F;if(!t.f)continue;a=t.f;if(r.indexOf(":")==-1)r=r+":"+r}if(t.f!=null)a=t.f;else if(t.t=="z")continue;else if(t.t=="n"&&t.v!=null)a=""+t.v;else if(t.t=="b")a=t.v?"TRUE":"FALSE";else if(t.w!==undefined)a="'"+t.w;else if(t.v===undefined)continue;else if(t.t=="s")a="'"+t.v;else a=""+t.v;o[o.length]=r+"="+a}}return o}function Cw(e,r,t){var a=t||{};var n=+!a.skipHeader;var i=e||{};var s=0,f=0;if(i&&a.origin!=null){if(typeof a.origin=="number")s=a.origin;else{var o=typeof a.origin=="string"?Ra(a.origin):a.origin;s=o.r;f=o.c}}var c;var l={s:{c:0,r:0},e:{c:f,r:s+r.length-1+n}};if(i["!ref"]){var u=Fa(i["!ref"]);l.e.c=Math.max(l.e.c,u.e.c);l.e.r=Math.max(l.e.r,u.e.r);if(s==-1){s=u.e.r+1;l.e.r=s+r.length-1+n}}else{if(s==-1){s=0;l.e.r=r.length-1+n}}var h=a.header||[],d=0;r.forEach(function(e,r){rr(e).forEach(function(t){if((d=h.indexOf(t))==-1)h[d=h.length]=t;var o=e[t];var l="z";var u="";var v=Oa({c:f+d,r:s+r+n});c=Ow(i,v);if(o&&typeof o==="object"&&!(o instanceof Date)){i[v]=o}else{if(typeof o=="number")l="n";else if(typeof o=="boolean")l="b";else if(typeof o=="string")l="s";else if(o instanceof Date){l="d";if(!a.cellDates){l="n";o=fr(o)}u=a.dateNF||X[14]}else if(o===null&&a.nullError){l="e";o=0}if(!c)i[v]=c={t:l,v:o};else{c.t=l;c.v=o;delete c.w;delete c.R;if(u)c.z=u}if(u)c.z=u}})});l.e.c=Math.max(l.e.c,f+h.length-1);var v=Ta(s);if(n)for(d=0;d<h.length;++d)i[_a(d+f)+v]={t:"s",v:h[d]};i["!ref"]=Na(l);return i}function Rw(e,r){return Cw(null,e,r)}function Ow(e,r,t){if(typeof r=="string"){if(Array.isArray(e)){var a=Ra(r);if(!e[a.r])e[a.r]=[];return e[a.r][a.c]||(e[a.r][a.c]={t:"z"})}return e[r]||(e[r]={t:"z"})}if(typeof r!="number")return Ow(e,Oa(r));return Ow(e,Oa({r:r,c:t||0}))}function Iw(e,r){if(typeof r=="number"){if(r>=0&&e.SheetNames.length>r)return r;throw new Error("Cannot find sheet # "+r)}else if(typeof r=="string"){var t=e.SheetNames.indexOf(r);if(t>-1)return t;throw new Error("Cannot find sheet name |"+r+"|")}else throw new Error("Cannot find sheet |"+r+"|")}function Nw(){return{SheetNames:[],Sheets:{}}}function Fw(e,r,t,a){var n=1;if(!t)for(;n<=65535;++n,t=undefined)if(e.SheetNames.indexOf(t="Sheet"+n)==-1)break;if(!t||e.SheetNames.length>=65535)throw new Error("Too many worksheets");if(a&&e.SheetNames.indexOf(t)>=0){var i=t.match(/(^.*?)(\d+)$/);n=i&&+i[2]||0;var s=i&&i[1]||t;for(++n;n<=65535;++n)if(e.SheetNames.indexOf(t=s+n)==-1)break}Jp(t);if(e.SheetNames.indexOf(t)>=0)throw new Error("Worksheet with name |"+t+"| already exists!");e.SheetNames.push(t);e.Sheets[t]=r;return t}function Dw(e,r,t){if(!e.Workbook)e.Workbook={};if(!e.Workbook.Sheets)e.Workbook.Sheets=[];var a=Iw(e,r);if(!e.Workbook.Sheets[a])e.Workbook.Sheets[a]={};switch(t){case 0:;case 1:;case 2:break;default:throw new Error("Bad sheet visibility setting "+t);}e.Workbook.Sheets[a].Hidden=t}function Pw(e,r){e.z=r;return e}function Lw(e,r,t){if(!r){delete e.l}else{e.l={Target:r};if(t)e.l.Tooltip=t}return e}function Mw(e,r,t){return Lw(e,"#"+r,t)}function Uw(e,r,t){if(!e.c)e.c=[];e.c.push({t:r,a:t||"SheetJS"})}function Bw(e,r,t,a){var n=typeof r!="string"?r:Fa(r);var i=typeof r=="string"?r:Na(r);for(var s=n.s.r;s<=n.e.r;++s)for(var f=n.s.c;f<=n.e.c;++f){var o=Ow(e,s,f);o.t="n";o.F=i;delete o.v;if(s==n.s.r&&f==n.s.c){o.f=t;if(a)o.D=true}}return e}var Ww={encode_col:_a,encode_row:Ta,encode_cell:Oa,encode_range:Na,decode_col:Sa,decode_row:ka,split_cell:Ca,decode_cell:Ra,decode_range:Ia,format_cell:Pa,sheet_add_aoa:Ma,sheet_add_json:Cw,sheet_add_dom:Gb,aoa_to_sheet:Ua,json_to_sheet:Rw,table_to_sheet:jb,table_to_book:Xb,sheet_to_csv:_w,sheet_to_txt:Aw,sheet_to_json:Ew,sheet_to_html:Vb,sheet_to_formulae:xw,sheet_to_row_object_array:Ew,sheet_get_cell:Ow,book_new:Nw,book_append_sheet:Fw,book_set_sheet_visibility:Dw,cell_set_number_format:Pw,cell_set_hyperlink:Lw,cell_set_internal_link:Mw,cell_add_comment:Uw,sheet_set_array_formula:Bw,consts:{SHEET_VISIBLE:0,SHEET_HIDDEN:1,SHEET_VERY_HIDDEN:2}};var Hw;function zw(e){Hw=e}function Vw(e,r){var t=Hw();var a=r==null?{}:r;if(e==null||e["!ref"]==null){t.push(null);return t}var n=Fa(e["!ref"]);var i=a.FS!==undefined?a.FS:",",s=i.charCodeAt(0);var f=a.RS!==undefined?a.RS:"\n",o=f.charCodeAt(0);var c=new RegExp((i=="|"?"\\|":i)+"+$");var l="",u=[];a.dense=Array.isArray(e);var h=a.skipHidden&&e["!cols"]||[];var d=a.skipHidden&&e["!rows"]||[];for(var v=n.s.c;v<=n.e.c;++v)if(!(h[v]||{}).hidden)u[v]=_a(v);var p=n.s.r;var m=false,b=0;t._read=function(){if(!m){m=true;return t.push("\ufeff")}while(p<=n.e.r){++p;if((d[p-1]||{}).hidden)continue;l=Sw(e,n,p-1,u,s,o,i,a);if(l!=null){if(a.strip)l=l.replace(c,"");if(l||a.blankrows!==false)return t.push((b++?f:"")+l)}}return t.push(null)};return t}function Gw(e,r){var t=Hw();var a=r||{};var n=a.header!=null?a.header:Bb;var i=a.footer!=null?a.footer:Wb;t.push(n);var s=Ia(e["!ref"]);a.dense=Array.isArray(e);t.push(zb(e,s,a));var f=s.s.r;var o=false;t._read=function(){if(f>s.e.r){if(!o){o=true;t.push("</table>"+i)}return t.push(null)}while(f<=s.e.r){t.push(Ub(e,s,f,a));++f;break}};return t}function jw(e,r){var t=Hw({objectMode:true});if(e==null||e["!ref"]==null){t.push(null);return t}var a={t:"n",v:0},n=0,i=1,s=[],f=0,o="";var c={s:{r:0,c:0},e:{r:0,c:0}};var l=r||{};var u=l.range!=null?l.range:e["!ref"];if(l.header===1)n=1;else if(l.header==="A")n=2;else if(Array.isArray(l.header))n=3;switch(typeof u){case"string":c=Fa(u);break;case"number":c=Fa(e["!ref"]);c.s.r=u;break;default:c=u;}if(n>0)i=0;var h=Ta(c.s.r);var d=[];var v=0;var p=Array.isArray(e);var m=c.s.r,b=0;var g={};if(p&&!e[m])e[m]=[];var w=l.skipHidden&&e["!cols"]||[];var k=l.skipHidden&&e["!rows"]||[];for(b=c.s.c;b<=c.e.c;++b){if((w[b]||{}).hidden)continue;d[b]=_a(b);a=p?e[m][b]:e[d[b]+h];switch(n){case 1:s[b]=b-c.s.c;break;case 2:s[b]=d[b];break;case 3:s[b]=l.header[b-c.s.c];break;default:if(a==null)a={w:"__EMPTY",t:"s"};o=f=Pa(a,null,l);v=g[f]||0;if(!v)g[f]=1;else{do{o=f+"_"+v++}while(g[o]);g[f]=v;g[o]=1}s[b]=o;}}m=c.s.r+i;t._read=function(){while(m<=c.e.r){if((k[m-1]||{}).hidden)continue;var r=Tw(e,c,m,d,n,s,p,l);++m;if(r.isempty===false||(n===1?l.blankrows!==false:!!l.blankrows)){t.push(r.row);return}}return t.push(null)};return t}var Xw={to_json:jw,to_html:Gw,to_csv:Vw,set_readable:zw};if(typeof vb!=="undefined")e.parse_xlscfb=vb;e.parse_zip=Xg;e.read=iw;e.readFile=sw;e.readFileSync=sw;e.write=mw;e.writeFile=gw;e.writeFileSync=gw;e.writeFileAsync=kw;e.utils=Ww;e.writeXLSX=pw;e.writeFileXLSX=ww;e.SSF=Ve;if(typeof Xw!=="undefined")e.stream=Xw;if(typeof Ke!=="undefined")e.CFB=Ke;if(typeof require!=="undefined"){var $w=undefined;if(($w||{}).Readable)zw($w.Readable)}}if(typeof exports!=="undefined")make_xlsx_lib(exports);else if(typeof module!=="undefined"&&module.exports)make_xlsx_lib(module.exports);else if(typeof define==="function"&&define.amd)define("xlsx",function(){if(!XLSX.version)make_xlsx_lib(XLSX);return XLSX});else make_xlsx_lib(XLSX);if(typeof window!=="undefined"&&!window.XLSX)try{window.XLSX=XLSX}catch(e){}
 </script>
 <script>
+(function(){
+"use strict";
+// Isolé dans une fonction : dans Ianseo, la page charge aussi ses propres scripts
+// (dont jQuery et son « $ ») qu'il ne faut pas écraser.
 const $=id=>document.getElementById(id);
+// Configuration injectée par index.php quand l'outil tourne dans Ianseo ; absente en mode autonome.
+const IANSEO=window.INSCRIPTARC_IANSEO||null;
 let csvText=null, csvName="import", wb=null, sheetRows=[];
+let lastBuild=null; // dernier résultat calculé, utilisé par l'import
 
-const norm=s=>String(s??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim().toLowerCase();
+const norm=s=>String(s??"").normalize("NFD").replace(/[̀-ͯ]/g,"").trim().toLowerCase();
 const licKey=s=>String(s??"").replace(/\s/g,"").toUpperCase().replace(/^0+/,"");
 const depKey=s=>{const m=String(s??"").match(/\d+/);return m?String(parseInt(m[0],10)):"";};
-const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 
 function decode(buf){
-  try{return new TextDecoder("utf-8",{fatal:true}).decode(buf).replace(/^\uFEFF/,"");}
+  try{return new TextDecoder("utf-8",{fatal:true}).decode(buf).replace(/^﻿/,"");}
   catch(e){return new TextDecoder("windows-1252").decode(buf);}
 }
 function parseCSV(text,sep){
@@ -183,7 +217,8 @@ function loadCsv(file){
 /* ---------- traitement ---------- */
 function build(){
   $("fatal").textContent="";
-  if(csvText===null)return;
+  lastBuild=null;
+  if(csvText===null){updateImport();return;}
   const sep=$("sep").value||";",noDep=$("nodepart").checked;
   const parsed=parseCSV(csvText,sep).filter(r=>r.some(c=>c.trim())).map(r=>{r=r.slice();while(r.length&&!r[r.length-1].trim())r.pop();return r;});
 
@@ -237,7 +272,7 @@ function build(){
   const all=rows.concat(targets);
   for(const r of all)for(const c of r)if(c.includes(sep)||/["\r\n]/.test(c)){
     $("fatal").textContent=`Un champ contient un séparateur, un guillemet ou un retour à la ligne (« ${c.slice(0,40)} »). Corrigez le fichier d'origine.`;
-    $("result").hidden=true;return;
+    $("result").hidden=true;updateImport();return;
   }
   $("out").value=all.map(r=>r.join(sep)).join("\r\n")+"\r\n";
   $("summary").textContent=`${rows.length} ligne(s) d'archers dont ${zeroed} inscription(s) additionnelle(s) + ${targets.length} ligne(s) ##TARGET##`+(xMap?"":" (Excel non chargé : aucun blason ajouté)")+(removedTargets?` — ${removedTargets} ligne(s) ##TARGET## d'origine supprimée(s) du CSV Inscriptarc`:"");
@@ -248,6 +283,92 @@ function build(){
   const html=block("Lignes du CSV sans correspondance dans l'Excel (aucun blason ajouté) :",miss)+block("Trispot dans l'Excel mais introuvable dans le CSV :",lost)+block("Autres avertissements :",errs);
   $("warn").hidden=!html;$("warn").innerHTML=html;
   $("result").hidden=false;
+
+  lastBuild={rows,targets,all,noDep};
+  updateImport();
+}
+
+/* ---------- import direct dans Ianseo ---------- */
+// Raison bloquant l'import (texte), ou "" si l'import est possible.
+function importBlockReason(){
+  if(!IANSEO)return "";
+  if(!IANSEO.tourId)return "Aucun concours n'est ouvert dans Ianseo : choisissez-en un dans la liste ci-dessus.";
+  if(!IANSEO.canImport)return "Vos droits Ianseo ne permettent pas d'importer des participants (accès en écriture à « Participants avancés » requis).";
+  if(!lastBuild||!lastBuild.all.length)return "Aucune ligne à importer.";
+  if(lastBuild.targets.length&&!lastBuild.noDep){
+    if(IANSEO.patchStatus==="needs_patch")return "Le correctif de Partecipants/ListLoad.php n'est pas appliqué : Ianseo refuserait les lignes ##TARGET## avec le numéro de départ. Appliquez le correctif (bandeau en haut de la page) ou cochez « Sans numéro de départ ».";
+    if(IANSEO.patchStatus==="file_missing")return "Le fichier Partecipants/ListLoad.php d'Ianseo est introuvable : import impossible.";
+  }
+  for(const r of lastBuild.all)for(const c of r)if(/[;\t]/.test(c))
+    return `Un champ contient un point-virgule ou une tabulation (« ${c.slice(0,40)} ») : Ianseo le couperait en deux. Corrigez le fichier d'origine.`;
+  return "";
+}
+function updateImport(){
+  if(!IANSEO)return;
+  const reason=importBlockReason();
+  $("impBtn").disabled=!!reason;
+  let note=reason;
+  if(!reason&&lastBuild&&lastBuild.targets.length&&!lastBuild.noDep&&IANSEO.patchStatus==="pattern_not_found")
+    note="Attention : l'état du correctif de ListLoad.php n'a pas pu être vérifié. Si Ianseo refuse les lignes ##TARGET##, cochez « Sans numéro de départ ».";
+  $("impBlock").hidden=!note;$("impBlock").textContent=note;
+}
+function setupImport(){
+  if(!IANSEO)return;
+  // Dans Ianseo : import direct à la place du téléchargement / copier.
+  $("fileActions").hidden=true;
+  $("impPanel").hidden=false;
+  const sel=$("impTour");
+  sel.innerHTML=(IANSEO.tourId?"":'<option value="">— Aucun concours ouvert —</option>')+
+    (IANSEO.tours||[]).map(t=>`<option value="${esc(t.id)}"${String(t.id)===String(IANSEO.tourId)?" selected":""}>${esc(t.label)}</option>`).join("");
+  sel.addEventListener("change",()=>{
+    if(!sel.value)return;
+    // Ouverture du concours par Ianseo lui-même (Common/TourOn.php), puis retour sur le module.
+    location.href=IANSEO.tourOnUrl+"?ToId="+encodeURIComponent(sel.value)+"&BackTo="+encodeURIComponent(IANSEO.backTo);
+  });
+  $("impDelete").addEventListener("change",e=>{
+    if(e.target.checked)e.target.checked=confirm("Supprimer TOUS les archers déjà présents dans le concours avant l'import ?");
+  });
+  $("impBtn").addEventListener("click",doImport);
+  updateImport();
+}
+async function doImport(){
+  if(importBlockReason()||!lastBuild)return;
+  const b=lastBuild;
+  const msg=`Importer ${b.all.length} ligne(s) (${b.rows.length} archer(s) + ${b.targets.length} ##TARGET##) dans le concours « ${IANSEO.tourName} » ?`
+    +($("impDelete").checked?"\n\nATTENTION : les archers déjà présents dans ce concours seront SUPPRIMÉS avant l'import.":"");
+  if(!confirm(msg))return;
+
+  // Même envoi qu'un copier-coller dans Participants > Import d'Ianseo (Partecipants/ListLoad.php).
+  // Champs séparés par des tabulations : c'est le format interne de ListLoad.php.
+  const fd=new FormData();
+  fd.append("TextList","1");
+  fd.append("txtList",b.all.map(r=>r.join("\t")).join("\n"));
+  if($("impOverwrite").checked)fd.append("OverwritePreviousArchers","on");
+  if($("impDelete").checked)fd.append("DeletePreviousArchers","on");
+  if($("impNoTeam").checked)fd.append("NoTeamUpdate","on");
+
+  const btn=$("impBtn"),state=$("impState"),out=$("impResult");
+  btn.disabled=true;state.textContent="Import en cours…";out.innerHTML="";
+  try{
+    const resp=await fetch(IANSEO.listLoadUrl,{method:"POST",body:fd,credentials:"same-origin"});
+    const html=await resp.text();
+    if(!resp.ok)throw new Error("Ianseo a répondu avec l'erreur HTTP "+resp.status+".");
+    if(/noAccess/i.test(resp.url))throw new Error("Accès refusé par Ianseo (droits insuffisants).");
+    const doc=new DOMParser().parseFromString(html,"text/html");
+    // Page de résultat de ListLoad.php : son tableau de résultat est le dernier .Tabella de la
+    // page (les précédents appartiennent à l'en-tête Ianseo). Si le formulaire de saisie est
+    // présent, c'est que les lignes n'ont pas été reçues.
+    const tables=[...doc.querySelectorAll("table.Tabella")].filter(t=>!t.closest("form"));
+    if(doc.querySelector('form[name="FrmList"]')||!tables.length)
+      throw new Error("Réponse inattendue d'Ianseo : l'import n'a peut-être pas été pris en compte. Vérifiez dans Participants > Import.");
+    out.appendChild(document.importNode(tables[tables.length-1],true));
+    state.textContent="Import terminé dans « "+IANSEO.tourName+" ».";
+  }catch(e){
+    state.textContent="";
+    out.innerHTML='<p class="err">'+esc(e.message||e)+"</p>";
+  }finally{
+    updateImport();
+  }
 }
 
 /* ---------- événements ---------- */
@@ -274,6 +395,8 @@ $("copy").addEventListener("click",async()=>{
   catch(e){$("out").select();document.execCommand("copy");}
   $("copy").textContent="Copié";setTimeout(()=>$("copy").textContent="Copier le contenu",1500);
 });
+setupImport();
+})();
 </script>
 </body>
 </html>

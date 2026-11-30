@@ -1,13 +1,23 @@
 # Inscriptarc to Ianseo
 
-**Version 1.1.1**
+**Version 1.2.0**
 
 Ce module complémentaire pour **Ianseo** permet l'intégration facilitée dans le logiciel d'une gestion des inscriptions via **Inscriptarc**. Il gère également la non prise en compte dans le classement des départs additionnels des archers.
 
 ## Installation
 
 1. Ajoutez le dossier téléchargé `InscriptarcImport` tel quel dans le dossier `htdocs > Modules > Custom`.
-2. Utilisez le module dans Ianseo depuis l'onglet **Modules**.
+2. Utilisez le module dans Ianseo depuis l'onglet **Modules** > **Import Inscriptarc (blasons)** : il s'ouvre directement dans la fenêtre Ianseo, sous le menu habituel.
+
+## Utilisation
+
+1. Déposez l'export CSV « Export pour I@nseo » d'Inscriptarc, puis l'export XLS personnalisé contenant les blasons.
+2. Vérifiez l'aperçu et les éventuels avertissements.
+3. Dans **Importer dans Ianseo**, choisissez le concours (le concours ouvert dans Ianseo est présélectionné ; en choisir un autre l'ouvre dans Ianseo), réglez les options d'import puis cliquez sur **Importer dans Ianseo**. Après confirmation, les lignes sont envoyées à l'import standard d'Ianseo (*Participants > Import*) et le résultat (lignes insérées, mises à jour, refusées) s'affiche sous le bouton.
+
+L'import direct nécessite le droit Ianseo d'écriture sur « Participants avancés » (le même que pour *Participants > Import*). Tant que le correctif de `ListLoad.php` n'est pas appliqué, l'import des lignes `##TARGET##` avec numéro de départ est bloqué (cochez « Sans numéro de départ » ou appliquez le correctif).
+
+Le fichier `generateur_import_ianseo_v2.html` peut aussi être ouvert seul dans un navigateur, hors d'Ianseo : l'import direct est alors remplacé par les boutons « Télécharger » et « Copier ».
 
 ## Correctif de `ListLoad.php`
 

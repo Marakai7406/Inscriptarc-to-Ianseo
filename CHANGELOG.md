@@ -1,5 +1,17 @@
 # Historique des versions
 
+## [1.2.0] - 2026-11-30
+
+### Ajouté
+- **Import direct dans Ianseo** : un bouton « Importer dans Ianseo » envoie les lignes générées à l'import standard d'Ianseo (`Partecipants/ListLoad.php`), sans copier-coller ni téléchargement. Confirmation avec récapitulatif avant l'écriture, puis affichage du résultat d'Ianseo (lignes insérées, mises à jour, refusées) dans le module.
+- Choix du concours depuis le module (liste des concours, ouverture via Ianseo).
+- Options d'import d'Ianseo : « Écraser les archers existants », « Supprimer les archers précédents » (avec confirmation), « Ne pas mettre à jour les équipes ».
+- L'import est bloqué, avec explication, si aucun concours n'est ouvert, si les droits Ianseo sont insuffisants, ou si le correctif de `ListLoad.php` manque pour des lignes `##TARGET##` avec départ.
+
+### Modifié
+- Le module s'ouvre dans la fenêtre Ianseo, avec l'en-tête et le menu d'Ianseo, au lieu d'un nouvel onglet.
+- Dans Ianseo, les boutons « Télécharger » et « Copier » sont remplacés par l'import direct ; ils restent disponibles quand le fichier HTML est ouvert seul.
+
 ## [1.1.1] - 2026-11-30
 
 ### Corrigé
