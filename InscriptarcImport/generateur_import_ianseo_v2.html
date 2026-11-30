@@ -54,7 +54,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 <p class="lead"><b>1. Téléchargez depuis INSCRIPTARC</b> le fichier CSV "Export pour I@nseo" et le fichier XLS  du  "Module d'export personnalisé" (cochez à minima les cases licence, numéro départ, arme et trispot).<br>
 <b>2. Mettez à jour le type de trispot</b> dans Ianseo > Compétition > Paramètres de la compétition > Gérer les cibles (modifier "Tri spot standard" par "Vegas Réduit" par exemple).</p>
 
-<p class="lead">L’outil désactive la prise en compte dans le classement des départs additionnels des archers (seul le premier départ compte pour le classement), et il ajoute les lignes <code>##TARGET##</code> des archers en trispot.</p>
+<p class="lead">L’outil désactive la prise en compte dans le classement des départs additionnels des archers (seul le premier départ compte pour le classement), et il ajoute les lignes <code>##TARGET##</code> des archers en trispot. Les lignes <code>##TARGET##</code> déjà présentes dans l'export CSV d'Inscriptarc sont supprimées et remplacées par celles générées par l'outil.</p>
 
 <div class="drops">
   <label class="drop" id="dropCsv" tabindex="0" for="fileCsv">
@@ -185,7 +185,13 @@ function build(){
   $("fatal").textContent="";
   if(csvText===null)return;
   const sep=$("sep").value||";",noDep=$("nodepart").checked;
-  const rows=parseCSV(csvText,sep).filter(r=>r.some(c=>c.trim())).map(r=>{r=r.slice();while(r.length&&!r[r.length-1].trim())r.pop();return r;});
+  const parsed=parseCSV(csvText,sep).filter(r=>r.some(c=>c.trim())).map(r=>{r=r.slice();while(r.length&&!r[r.length-1].trim())r.pop();return r;});
+
+  // 0) suppression des lignes ##TARGET## déjà présentes dans l'export Inscriptarc
+  //    (générées sans 6e champ départ) : elles sont remplacées par celles calculées à l'étape 2
+  const isTarget=r=>String(r[0]??"").trim().toUpperCase()==="##TARGET##";
+  const removedTargets=parsed.filter(isTarget).length;
+  const rows=parsed.filter(r=>!isTarget(r));
 
   // 1) colonnes 6 à 10 : "1" conservé sur la 1re ligne de chaque licence + division, "0" ensuite
   //    (une même licence dans une division différente garde ses "1")
@@ -234,7 +240,7 @@ function build(){
     $("result").hidden=true;return;
   }
   $("out").value=all.map(r=>r.join(sep)).join("\r\n")+"\r\n";
-  $("summary").textContent=`${rows.length} ligne(s) d'archers dont ${zeroed} inscription(s) additionnelle(s) + ${targets.length} ligne(s) ##TARGET##`+(xMap?"":" (Excel non chargé : aucun blason ajouté)");
+  $("summary").textContent=`${rows.length} ligne(s) d'archers dont ${zeroed} inscription(s) additionnelle(s) + ${targets.length} ligne(s) ##TARGET##`+(xMap?"":" (Excel non chargé : aucun blason ajouté)")+(removedTargets?` — ${removedTargets} ligne(s) ##TARGET## d'origine supprimée(s) du CSV Inscriptarc`:"");
 
   // 3) rapport
   const lost=xMap?[...xMap.entries()].filter(([k,e])=>!usedX.has(k)&&(e.tri==="o"||e.tri==="oui")&&e.arm!=="co").map(([k,e])=>`Excel ligne ${e.line} : ${esc(e.lic)} départ ${esc(e.dep)} (trispot, absent du CSV)`):[];
