@@ -6,12 +6,12 @@ Ce module complémentaire pour **Ianseo** permet l'intégration facilitée dans 
 
 ## Installation
 
-1. Ajoutez le dossier téléchargé `InscriptarcImport` (avec son sous-dossier `src/`) dans le dossier `htdocs > Modules > Custom`.
+1. Ajoutez le dossier téléchargé `InscriptarcImport` tel quel dans le dossier `htdocs > Modules > Custom`.
 2. Utilisez le module dans Ianseo depuis l'onglet **Modules**.
 
 ## Correctif de `ListLoad.php`
 
-Pour profiter du module à 100 % (prise en compte du numéro de départ/session de chaque inscription), le fichier `htdocs/Partecipants/ListLoad.php` d'Ianseo doit être légèrement adapté.
+Pour profiter du module à 100 % (prise en compte du numéro de départ/session de chaque inscription), le fichier `htdocs/Partecipants/ListLoad.php` de Ianseo doit être légèrement adapté.
 
 Le module s'en charge automatiquement : à chaque ouverture du module, celui-ci détecte si le correctif est déjà présent. S'il manque, un bandeau propose de l'appliquer en un clic (avec confirmation et sauvegarde horodatée automatique du fichier avant modification). Si le fichier a été modifié autrement ou correspond à une version d'Ianseo différente, le module vous avertit sans rien modifier.
 
