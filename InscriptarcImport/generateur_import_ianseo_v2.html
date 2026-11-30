@@ -155,6 +155,8 @@ const $=id=>document.getElementById(id);
 const IANSEO=window.INSCRIPTARC_IANSEO||null;
 let csvText=null, csvName="import", wb=null, sheetRows=[];
 let lastBuild=null; // dernier résultat calculé, utilisé par l'import
+let importBusy=false; // vérification du concours + import en cours (pas de double envoi)
+let tourLock=""; // concours ouvert dans Ianseo différent de celui affiché : import bloqué jusqu'au rechargement
 
 const norm=s=>String(s??"").normalize("NFD").replace(/[̀-ͯ]/g,"").trim().toLowerCase();
 const licKey=s=>String(s??"").replace(/\s/g,"").toUpperCase().replace(/^0+/,"");
@@ -292,6 +294,7 @@ function build(){
 // Raison bloquant l'import (texte), ou "" si l'import est possible.
 function importBlockReason(){
   if(!IANSEO)return "";
+  if(tourLock)return tourLock;
   if(!IANSEO.tourId)return "Aucun concours n'est ouvert dans Ianseo : choisissez-en un dans la liste ci-dessus.";
   if(!IANSEO.canImport)return "Vos droits Ianseo ne permettent pas d'importer des participants (accès en écriture à « Participants avancés » requis).";
   if(!lastBuild||!lastBuild.all.length)return "Aucune ligne à importer.";
@@ -303,10 +306,46 @@ function importBlockReason(){
     return `Un champ contient un point-virgule ou une tabulation (« ${c.slice(0,40)} ») : Ianseo le couperait en deux. Corrigez le fichier d'origine.`;
   return "";
 }
+// Interroge index.php?inscriptarc=current_tour pour connaître le concours ouvert dans la
+// session Ianseo À CET INSTANT (ListLoad.php importe dans celui-là, pas forcément dans celui
+// affiché par cette page). Renvoie "" si c'est bien le concours affiché, sinon le message
+// (texte brut) expliquant pourquoi l'import est refusé. Échec fermé : toute réponse
+// inexploitable (réseau, HTTP non 2xx, redirection, réponse non JSON) refuse l'import.
+async function checkCurrentTour(){
+  const shown=String(IANSEO.tourName||("n° "+IANSEO.tourId));
+  const fail=why=>"Impossible de vérifier quel concours est ouvert dans Ianseo ("+why+"). Rien n'a été importé. Réessayez, ou rechargez la page.";
+  if(!IANSEO.currentTourUrl)return fail("adresse de vérification absente");
+  let data;
+  try{
+    const resp=await fetch(IANSEO.currentTourUrl,{method:"GET",credentials:"same-origin",cache:"no-store",headers:{"Accept":"application/json"}});
+    if(resp.type==="opaqueredirect"||resp.redirected||/noAccess/i.test(resp.url||""))
+      return fail("Ianseo a redirigé la demande : session expirée ou droits insuffisants");
+    if(!resp.ok)return fail("erreur HTTP "+resp.status);
+    if(!/application\/json/i.test(resp.headers.get("content-type")||""))return fail("réponse inattendue d'Ianseo");
+    data=await resp.json();
+  }catch(e){
+    return fail(e&&e.name==="SyntaxError"?"réponse inattendue d'Ianseo":"erreur réseau");
+  }
+  if(!data||typeof data!=="object"||!/^\d+$/.test(String(data.tourId)))return fail("réponse inattendue d'Ianseo");
+  const id=Number(data.tourId);
+  // Concours différent : la liste ne doit plus présenter le concours affiché comme sélectionné,
+  // sinon le rechoisir (« rouvrez … ») ne déclencherait aucun changement.
+  if(id!==Number(IANSEO.tourId)){const sel=$("impTour");if(sel)sel.value=id?String(id):"";}
+  if(id===0){
+    tourLock="Import bloqué : aucun concours n'est plus ouvert dans Ianseo. Rechargez la page.";
+    return "Aucun concours n'est plus ouvert dans Ianseo (au lieu de « "+shown+" »). Rien n'a été importé. Rouvrez « "+shown+" » puis rechargez la page.";
+  }
+  if(id!==Number(IANSEO.tourId)){
+    const now=String(data.tourName||("n° "+id));
+    tourLock="Import bloqué : le concours ouvert dans Ianseo a changé. Rechargez la page.";
+    return "Le concours ouvert dans Ianseo a changé : « "+now+" » au lieu de « "+shown+" ». Rien n'a été importé. Rechargez la page pour importer dans le concours actuellement ouvert, ou rouvrez « "+shown+" » puis rechargez la page.";
+  }
+  return "";
+}
 function updateImport(){
   if(!IANSEO)return;
   const reason=importBlockReason();
-  $("impBtn").disabled=!!reason;
+  $("impBtn").disabled=!!reason||importBusy;
   let note=reason;
   if(!reason&&lastBuild&&lastBuild.targets.length&&!lastBuild.noDep&&IANSEO.patchStatus==="pattern_not_found")
     note="Attention : l'état du correctif de ListLoad.php n'a pas pu être vérifié. Si Ianseo refuse les lignes ##TARGET##, cochez « Sans numéro de départ ».";
@@ -351,6 +390,7 @@ function cleanTable(src){
 }
 async function doImport(){
   if(importBlockReason()||!lastBuild)return;
+  if(importBusy)return;
   const b=lastBuild;
   const msg=`Importer ${b.all.length} ligne(s) (${b.rows.length} archer(s) + ${b.targets.length} ##TARGET##) dans le concours « ${IANSEO.tourName} » ?`
     +($("impDelete").checked?"\n\nATTENTION : les archers déjà présents dans ce concours seront SUPPRIMÉS avant l'import.":"");
@@ -366,7 +406,20 @@ async function doImport(){
   if($("impNoTeam").checked)fd.append("NoTeamUpdate","on");
 
   const btn=$("impBtn"),state=$("impState"),out=$("impResult");
-  btn.disabled=true;state.textContent="Import en cours…";out.innerHTML="";
+  importBusy=true;btn.disabled=true;state.textContent="Vérification du concours ouvert dans Ianseo…";out.innerHTML="";
+  // Vérifiée APRÈS la confirmation (la boîte confirm() ne bloque que cet onglet : un autre
+  // concours a pu être ouvert ailleurs pendant ce temps) et juste AVANT l'envoi.
+  // Limite connue : il reste une fenêtre de quelques millisecondes entre cette vérification
+  // et la réception du POST par ListLoad.php, qui lit $_SESSION['TourId'] et n'accepte aucun
+  // identifiant de concours. La fermer exigerait de modifier ListLoad.php lui-même.
+  const tourErr=await checkCurrentTour();
+  if(tourErr){
+    state.textContent="";
+    const p=document.createElement("p");p.className="err";p.textContent=tourErr;out.appendChild(p);
+    importBusy=false;updateImport();
+    return;
+  }
+  state.textContent="Import en cours…";
   try{
     const resp=await fetch(IANSEO.listLoadUrl,{method:"POST",body:fd,credentials:"same-origin"});
     const html=await resp.text();
@@ -385,6 +438,7 @@ async function doImport(){
     state.textContent="";
     out.innerHTML='<p class="err">'+esc(e.message||e)+"</p>";
   }finally{
+    importBusy=false;
     updateImport();
   }
 }
