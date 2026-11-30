@@ -5,4 +5,4 @@
 $version='2026-11-14 00:00:00';
 
 $ret['MODS'][] = MENU_DIVIDER;
-$ret['MODS'][] = 'Import Inscriptarc (blasons)' . '|' . $CFG->ROOT_DIR . 'Modules/Custom/InscriptarcImport/index.php';
+$ret['MODS'][] = 'Import Inscriptarc' . '|' . $CFG->ROOT_DIR . 'Modules/Custom/InscriptarcImport/index.php';
