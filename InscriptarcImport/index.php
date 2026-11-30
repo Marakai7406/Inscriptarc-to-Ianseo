@@ -48,8 +48,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['inscriptarc_action'])
 
     if (!hash_equals($InscriptarcToken, (string) ($_POST['inscriptarc_token'] ?? ''))) {
         $_SESSION['InscriptarcFlash'] = array(
-            'type' => 'error',
-            'text' => "Jeton de sécurité invalide ou expiré, merci de réessayer.",
+            'type'  => 'error',
+            'lines' => array("Jeton de sécurité invalide ou expiré, merci de réessayer."),
         );
     } else {
         $log    = array();
@@ -63,10 +63,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['inscriptarc_action'])
                 INSCRIPTARC_GITHUB_BRANCH,
                 $log
             );
-            $_SESSION['InscriptarcFlash'] = array('type' => $ok ? 'ok' : 'error', 'text' => implode('<br>', $log));
+            $_SESSION['InscriptarcFlash'] = array('type' => $ok ? 'ok' : 'error', 'lines' => $log);
         } elseif ($action === 'patch_listload') {
             $ok = Inscriptarc_ApplyListLoadPatch($ListLoadPath, $log);
-            $_SESSION['InscriptarcFlash'] = array('type' => $ok ? 'ok' : 'error', 'text' => implode('<br>', $log));
+            $_SESSION['InscriptarcFlash'] = array('type' => $ok ? 'ok' : 'error', 'lines' => $log);
         }
     }
 
@@ -136,6 +136,30 @@ $ImportConfig  = array(
 );
 
 /**
+ * Rend le message flash en HTML : chaque ligne du journal est du TEXTE BRUT (elle peut
+ * contenir des noms de fichiers d'une archive téléchargée, des chemins…) et est donc
+ * échappée ici, au moment de l'affichage ; les lignes sont séparées par <br>.
+ * Un ancien flash au format 'text' (lignes jointes par <br>) encore en session est découpé
+ * puis échappé de la même façon : il n'est jamais affiché tel quel.
+ */
+function Inscriptarc_FlashHtml($Flash)
+{
+    $lines = array();
+    if (isset($Flash['lines']) && is_array($Flash['lines'])) {
+        $lines = $Flash['lines'];
+    } elseif (isset($Flash['text'])) {
+        $lines = explode('<br>', (string) $Flash['text']);
+    }
+    $out = array();
+    foreach ($lines as $line) {
+        // ENT_SUBSTITUTE : une ligne contenant de l'UTF-8 invalide est affichée (caractères
+        // remplacés) au lieu de disparaître silencieusement.
+        $out[] = htmlspecialchars((string) $line, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+    }
+    return implode('<br>', $out);
+}
+
+/**
  * Construit le petit panneau de bannières (HTML autonome, scopé par préfixe de classes
  * "insc-" pour ne jamais entrer en collision avec le CSS de l'outil existant).
  */
@@ -158,7 +182,7 @@ function Inscriptarc_RenderBanner($Flash, $UpdateInfo, $ListLoadStatus, $LocalVe
     <div class="insc-banners">
         <?php if ($Flash): ?>
             <div class="insc-box <?= $Flash['type'] === 'ok' ? 'ok' : 'error' ?>">
-                <?= $Flash['text'] /* messages déjà en texte brut échappé construits côté PHP */ ?>
+                <?= Inscriptarc_FlashHtml($Flash) /* chaque ligne est échappée au rendu */ ?>
             </div>
         <?php endif; ?>
 
