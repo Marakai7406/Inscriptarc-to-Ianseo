@@ -21,6 +21,23 @@ require_once(dirname(__FILE__, 4) . '/config.php');
 // Même niveau de droit que les autres modules génériques pour la simple consultation.
 checkFullACL(AclModules, 'modGeneric', AclReadOnly);
 
+// --- concours actuellement ouvert dans la session Ianseo (JSON, lecture seule) ---
+// Interrogé par l'outil juste avant l'import direct : Partecipants/ListLoad.php importe
+// dans $_SESSION['TourId'] tel qu'il est AU MOMENT DU POST, qui peut avoir changé depuis
+// l'affichage de la page (autre concours ouvert dans un autre onglet).
+// Traité ici, avant la vérification de version GitHub (appel réseau) et tout rendu HTML.
+// Aucune écriture, aucun effet de bord.
+if (isset($_GET['inscriptarc']) && $_GET['inscriptarc'] === 'current_tour') {
+    $CurrentTourId = !empty($_SESSION['TourId']) ? (int) $_SESSION['TourId'] : 0;
+    header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: no-store');
+    echo json_encode(array(
+        'tourId'   => $CurrentTourId,
+        'tourName' => $CurrentTourId ? (string) ($_SESSION['TourName'] ?? '') : '',
+    ), JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE); // nom mal encodé : tourId reste exploitable
+    exit;
+}
+
 define('INSCRIPTARC_MODULE_DIR',     dirname(__FILE__));
 define('INSCRIPTARC_GITHUB_USER',    'Marakai7406');
 define('INSCRIPTARC_GITHUB_REPO',    'Inscriptarc-to-Ianseo');
@@ -132,6 +149,8 @@ $ImportConfig  = array(
     'patchStatus' => $ListLoadStatus,
     'listLoadUrl' => $CFG->ROOT_DIR . 'Partecipants/ListLoad.php',
     'tourOnUrl'   => $CFG->ROOT_DIR . 'Common/TourOn.php',
+    // Vérification, juste avant l'import, que le concours ouvert en session n'a pas changé.
+    'currentTourUrl' => $CFG->ROOT_DIR . 'Modules/Custom/InscriptarcImport/index.php?inscriptarc=current_tour',
     'backTo'      => $CFG->ROOT_DIR . 'Modules/Custom/InscriptarcImport/index.php',
 );
 
