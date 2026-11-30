@@ -1,0 +1,37 @@
+			} elseif($tmpString[0]== "##TARGET##") {
+				if(count($tmpString)!=5) {
+					$ImportResult['Refused'][]='<tr class="error"><td>Row ' . $Line  . ' incorrect, wrong number of fields<br/>Row not imported</td><td>'.implode('</td><td>', $tmpString)."</td></tr>";
+					continue;
+				}
+				if(!preg_match('/^[a-z0-9]+$/sim', $tmpString[2]) || !preg_match('/^[a-z0-9]+$/sim', $tmpString[3])) {
+					$ImportResult['Refused'][]='<tr class="error"><td>Row ' . $Line  . ' incorrect, Invalid Class/Division reference<br/>Row not imported</td><td>'.implode('</td><td>', $tmpString)."</td></tr>";
+					continue;
+				}
+				if(!preg_match('/^[0-9]+$/sim', $tmpString[4])) {
+					$ImportResult['Refused'][]='<tr class="error"><td>Row ' . $Line  . ' incorrect, Invalid target reference<br/>Row not imported</td><td>'.implode('</td><td>', $tmpString)."</td></tr>";
+					continue;
+				}
+				// gets the EnIds, class and division of the archer with that EnCode
+				$Sql="
+					SELECT EnId, TfId
+					FROM Entries
+					INNER JOIN `TargetFaces` ON EnTournament=TfTournament
+					WHERE EnCode=".StrSafe_DB($tmpString[1])." AND EnTournament={$_SESSION['TourId']}
+					AND EnClass=".StrSafe_DB($tmpString[3])." AND EnDivision=".StrSafe_DB($tmpString[2])."
+					AND (CONCAT(EnDivision,EnClass) like TfClasses OR if(TfRegExp!='', CONCAT(EnDivision,EnClass) REGEXP TfRegExp, false))
+					ORDER BY TfId
+					LIMIT " . $tmpString[4] . ",1";
+				$q=safe_r_SQL($Sql);
+				if(safe_num_rows($q)) {
+					while($r=safe_fetch($q)) {
+						safe_w_sql("Update Entries SET EnTargetFace=$r->TfId WHERE EnId=$r->EnId");
+						$ImportResult['Inserted'][]='<tr><td>Inserted/updated</td><td>'.$tmpString[1].'</td><td>'.$tmpString[2].'</td><td>'.$tmpString[3].'</td><td>'.$tmpString[4].'</td></tr>';
+						$ImportResult['Imported']++;
+// 						if($Where=GetAccBoothEnWhere($r->EnId, true, true)) {
+// 							LogAccBoothQuerry("Update Entries SET EnTargetFace=$r->TfId WHERE");
+// 						}
+					}
+				} else {
+					$ImportResult['Refused'][]='<tr class="error"><td>Row ' . $Line  . ' incorrect, Invalid Entry Code<br/>Row not imported</td><td>'.implode('</td><td>', $tmpString)."</td></tr>";
+					continue;
+				}
