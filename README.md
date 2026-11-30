@@ -1,10 +1,42 @@
 # Inscriptarc to Ianseo
 
-**Version 1.0.0**
+**Version 1.1.0**
 
-Ce module complémentaire pour **Ianseo** permet l'intégration facilitée dans le logiciel d'une gestion des inscriptions via **Inscriptarc**. Il gère également la non prise en compte dans le classement les départs additionnels des archers.
+Ce module complémentaire pour **Ianseo** permet l'intégration facilitée dans le logiciel d'une gestion des inscriptions via **Inscriptarc**. Il gère également la non prise en compte dans le classement des départs additionnels des archers.
 
-> Il est recommandé de remplacer par le fichier fournit, le fichier `ListLoad.php` situé dans `htdocs > Partecipants` pour profiter du module à 100% (prise en compte du départ de chaque inscription).
+## Installation
 
-1. Ajoutez le dossier téléchargé `InscriptarcImport` dans le dossier `htdocs > Modules > Custom`
-2. Utilisez le module dans Ianseo depuis l'onglet **Modules**
+1. Ajoutez le dossier téléchargé `InscriptarcImport` (avec son sous-dossier `src/`) dans le dossier `htdocs > Modules > Custom`.
+2. Utilisez le module dans Ianseo depuis l'onglet **Modules**.
+
+## Correctif de `ListLoad.php`
+
+Pour profiter du module à 100 % (prise en compte du numéro de départ/session de chaque inscription), le fichier `htdocs/Partecipants/ListLoad.php` d'Ianseo doit être légèrement adapté.
+
+- **Méthode automatique (recommandée)** : à chaque ouverture du module, celui-ci détecte si le correctif est déjà présent. S'il manque, un bandeau propose de l'appliquer en un clic (avec confirmation et sauvegarde horodatée automatique du fichier avant modification). Si le fichier a été modifié autrement ou correspond à une version d'Ianseo différente, le module vous avertit sans rien modifier.
+- **Méthode manuelle (de secours)** : le fichier `ListLoad.php` fourni à la racine de ce dépôt peut toujours être copié tel quel dans `htdocs > Partecipants`, si vous préférez ne pas utiliser le correctif automatique.
+
+## Mise à jour du module
+
+À chaque ouverture du module, la version installée (fichier `VERSION`) est comparée à celle publiée sur la branche `main` de ce dépôt GitHub. Si une version plus récente existe, un bandeau le signale et propose une mise à jour en un clic : le module télécharge l'archive du dépôt, sauvegarde l'ancienne version du dossier `InscriptarcImport` (horodatée, à côté de celui-ci) puis installe la nouvelle.
+
+Prérequis côté serveur pour que la mise à jour automatique fonctionne :
+- accès Internet sortant depuis PHP (cURL, ou `allow_url_fopen` activé) ;
+- droits d'écriture du serveur web sur le dossier `Modules/Custom/InscriptarcImport` et sur `Partecipants/ListLoad.php`.
+
+L'extraction de l'archive utilise l'extension PHP `ZipArchive` si elle est disponible, et bascule automatiquement sur un extracteur ZIP minimal écrit en PHP pur (`src/PureZipExtractor.php`, basé sur `gzinflate`/zlib) si elle ne l'est pas — ce qui couvre la quasi-totalité des hébergements, `zlib` étant quasiment toujours disponible contrairement à `ZipArchive`.
+
+Si l'accès Internet ou les droits d'écriture manquent, le module l'indique clairement au lieu d'échouer silencieusement ; la mise à jour manuelle (remplacement des fichiers depuis GitHub) reste toujours possible.
+
+## Sauvegardes et restauration
+
+- **Avant toute mise à jour du module** : une copie complète du dossier `InscriptarcImport` est créée dans `InscriptarcImport/backups/AAAAMMJJ_HHMMSS/`.
+- **Avant tout correctif de `ListLoad.php`** : une copie du fichier est créée dans `Partecipants/inscriptarc_backups/ListLoad.php.bak_AAAAMMJJ_HHMMSS`.
+
+Ces deux dossiers de sauvegardes sont volontairement **imbriqués** (et non des dossiers frères) : Ianseo construit son menu avec `glob('Modules/Custom/*/menu.php')`, qui ne descend qu'un seul niveau. Un dossier de sauvegarde placé à côté du module (contenant lui aussi un `menu.php`) serait donc détecté comme un module à part entière et apparaîtrait dans le menu Ianseo. Imbriqué deux niveaux plus bas, il est invisible pour ce `glob`, ce qui a été vérifié avec le code réel d'Ianseo. Chaque dossier de sauvegardes contient aussi un `.htaccess` interdisant tout accès web direct (sous Apache ; à configurer manuellement sous Nginx).
+
+Seules les **5 dernières** sauvegardes de chaque type sont conservées : à chaque nouvelle sauvegarde, les plus anciennes sont automatiquement supprimées.
+
+Pour restaurer manuellement (par FTP/SFTP ou gestionnaire de fichiers de l'hébergeur) :
+- *Module* : supprimez le contenu actuel de `InscriptarcImport` (hors sous-dossier `backups`), copiez-y le contenu de `InscriptarcImport/backups/<horodatage le plus récent>/`.
+- *ListLoad.php* : supprimez le `ListLoad.php` défaillant, copiez `Partecipants/inscriptarc_backups/ListLoad.php.bak_<horodatage>` le plus récent vers `Partecipants/ListLoad.php`.

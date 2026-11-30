@@ -3,7 +3,7 @@
  * SelfUpdater.php
  *
  * Télécharge l'archive ZIP de la branche GitHub du dépôt, en extrait uniquement
- * le sous-dossier Inscriptarc-to-Ianseo/, sauvegarde l'ancienne version du module
+ * le sous-dossier InscriptarcImport/, sauvegarde l'ancienne version du module
  * puis applique la nouvelle.
  *
  * Nécessite l'extension PHP ZipArchive et un accès Internet sortant du serveur.
@@ -126,7 +126,7 @@ function Inscriptarc_RecursiveDelete($dir)
 /**
  * Applique la mise à jour du module depuis GitHub.
  *
- * @param string $moduleDir Chemin absolu du dossier Inscriptarc-to-Ianseo sur le serveur.
+ * @param string $moduleDir Chemin absolu du dossier InscriptarcImport sur le serveur.
  * @param array  $log       Tableau passé par référence, rempli de messages à afficher à l'utilisateur.
  * @return bool true si la mise à jour a été appliquée avec succès.
  */
@@ -167,9 +167,9 @@ function Inscriptarc_UpdateModule($moduleDir, $ghUser, $ghRepo, $ghBranch, &$log
         }
 
         // Le zip GitHub contient un dossier racine du type "Inscriptarc-to-Ianseo-main/".
-        // On ne garde que son sous-dossier Inscriptarc-to-Ianseo/.
+        // On ne garde que son sous-dossier InscriptarcImport/.
         $rootEntry  = $zip->getNameIndex(0);
-        $rootPrefix = explode('/', rtrim($rootEntry, '/'))[0] . '/Inscriptarc-to-Ianseo/';
+        $rootPrefix = explode('/', rtrim($rootEntry, '/'))[0] . '/InscriptarcImport/';
 
         for ($i = 0; $i < $zip->numFiles; $i++) {
             $name = $zip->getNameIndex($i);
@@ -199,7 +199,7 @@ function Inscriptarc_UpdateModule($moduleDir, $ghUser, $ghRepo, $ghBranch, &$log
 
         // Nom du dossier racine = préfixe du premier nom de fichier trouvé (ex: "Inscriptarc-to-Ianseo-main/").
         $firstName  = array_key_first($allFiles);
-        $rootPrefix = ($firstName !== null ? explode('/', $firstName)[0] : '') . '/Inscriptarc-to-Ianseo/';
+        $rootPrefix = ($firstName !== null ? explode('/', $firstName)[0] : '') . '/InscriptarcImport/';
 
         foreach ($allFiles as $name => $content) {
             if (strpos($name, $rootPrefix) !== 0) {
@@ -224,7 +224,7 @@ function Inscriptarc_UpdateModule($moduleDir, $ghUser, $ghRepo, $ghBranch, &$log
 
     if (!$found) {
         Inscriptarc_RecursiveDelete($tmpExtract);
-        $log[] = "Échec : le dossier Inscriptarc-to-Ianseo est introuvable dans l'archive GitHub (structure du dépôt modifiée ?). Mise à jour annulée, rien n'a été touché.";
+        $log[] = "Échec : le dossier InscriptarcImport est introuvable dans l'archive GitHub (structure du dépôt modifiée ?). Mise à jour annulée, rien n'a été touché.";
         return false;
     }
 

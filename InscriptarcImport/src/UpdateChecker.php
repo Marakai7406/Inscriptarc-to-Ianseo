@@ -26,7 +26,7 @@ if (!function_exists('Inscriptarc_HttpGet')) {
                 CURLOPT_CONNECTTIMEOUT => $timeoutSec,
                 CURLOPT_TIMEOUT        => $timeoutSec,
                 CURLOPT_SSL_VERIFYPEER => true,
-                CURLOPT_USERAGENT      => 'Inscriptarc-to-Ianseo-UpdateChecker',
+                CURLOPT_USERAGENT      => 'InscriptarcImport-UpdateChecker',
             ));
             $body  = curl_exec($ch);
             $errno = curl_errno($ch);
@@ -72,14 +72,14 @@ function Inscriptarc_GetLocalVersion($moduleDir)
 }
 
 /**
- * Compare la version locale à celle publiée sur GitHub (fichier Inscriptarc-to-Ianseo/VERSION
+ * Compare la version locale à celle publiée sur GitHub (fichier InscriptarcImport/VERSION
  * sur la branche indiquée).
  *
  * @return array{ok:bool,error:?string,localVersion:string,remoteVersion:?string,updateAvailable:bool}
  */
 function Inscriptarc_CheckRemoteVersion($ghUser, $ghRepo, $ghBranch, $localVersion)
 {
-    $url  = "https://raw.githubusercontent.com/{$ghUser}/{$ghRepo}/{$ghBranch}/Inscriptarc-to-Ianseo/VERSION";
+    $url  = "https://raw.githubusercontent.com/{$ghUser}/{$ghRepo}/{$ghBranch}/InscriptarcImport/VERSION";
     $body = Inscriptarc_HttpGet($url, 5);
 
     if ($body === false) {
