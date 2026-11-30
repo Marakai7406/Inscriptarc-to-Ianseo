@@ -1,0 +1,4 @@
+# Fichiers de travail exclus des archives téléchargées (Download ZIP, archives GitHub)
+.github/        export-ignore
+CLAUDE.md       export-ignore
+.gitattributes  export-ignore
