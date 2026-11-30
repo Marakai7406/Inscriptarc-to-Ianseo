@@ -1,0 +1,71 @@
+name: Release
+
+# Crée automatiquement le tag vX.Y.Z et la release GitHub (avec le zip du module)
+# dès que InscriptarcImport/VERSION change sur main. Sans effet si la release existe déjà.
+on:
+  push:
+    branches: [main]
+    paths:
+      - InscriptarcImport/VERSION
+      - .github/workflows/release.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Lire la version
+        id: v
+        run: |
+          VERSION=$(tr -d '[:space:]' < InscriptarcImport/VERSION)
+          if ! echo "$VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "VERSION invalide : '$VERSION'"; exit 1
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "tag=v$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Vérifier si la release existe déjà
+        id: exists
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "${{ steps.v.outputs.tag }}" >/dev/null 2>&1; then
+            echo "Release ${{ steps.v.outputs.tag }} déjà publiée : rien à faire."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Construire le zip et les notes
+        if: steps.exists.outputs.skip == 'false'
+        run: |
+          V="${{ steps.v.outputs.version }}"
+          git archive --format=zip -o "InscriptarcImport_v$V.zip" HEAD InscriptarcImport README.md CHANGELOG.md
+          # Notes = section "## [X.Y.Z]" du CHANGELOG.md (jusqu'à la section suivante)
+          awk -v v="$V" '
+            $0 ~ "^## \\[" v "\\]" {on=1; next}
+            on && /^## \[/ {exit}
+            on {print}
+          ' CHANGELOG.md > notes.md
+          if ! grep -q '[^[:space:]]' notes.md; then
+            echo "Pas de section [$V] dans CHANGELOG.md." > notes.md
+          fi
+          printf '\n## Installation\nTéléchargez `InscriptarcImport_v%s.zip` ci-dessous et copiez le dossier `InscriptarcImport` dans `htdocs > Modules > Custom`. Les installations existantes peuvent aussi se mettre à jour depuis le module.\n' "$V" >> notes.md
+          cat notes.md
+
+      - name: Créer la release
+        if: steps.exists.outputs.skip == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ steps.v.outputs.tag }}" \
+            "InscriptarcImport_v${{ steps.v.outputs.version }}.zip" \
+            --target "$GITHUB_SHA" \
+            --title "${{ steps.v.outputs.tag }}" \
+            --notes-file notes.md \
+            --latest
