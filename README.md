@@ -13,8 +13,9 @@ Ce module complémentaire pour **Ianseo** permet l'intégration facilitée dans 
 
 Pour profiter du module à 100 % (prise en compte du numéro de départ/session de chaque inscription), le fichier `htdocs/Partecipants/ListLoad.php` d'Ianseo doit être légèrement adapté.
 
-- **Méthode automatique (recommandée)** : à chaque ouverture du module, celui-ci détecte si le correctif est déjà présent. S'il manque, un bandeau propose de l'appliquer en un clic (avec confirmation et sauvegarde horodatée automatique du fichier avant modification). Si le fichier a été modifié autrement ou correspond à une version d'Ianseo différente, le module vous avertit sans rien modifier.
-- **Méthode manuelle (de secours)** : le fichier `ListLoad.php` fourni à la racine de ce dépôt peut toujours être copié tel quel dans `htdocs > Partecipants`, si vous préférez ne pas utiliser le correctif automatique.
+Le module s'en charge automatiquement : à chaque ouverture du module, celui-ci détecte si le correctif est déjà présent. S'il manque, un bandeau propose de l'appliquer en un clic (avec confirmation et sauvegarde horodatée automatique du fichier avant modification). Si le fichier a été modifié autrement ou correspond à une version d'Ianseo différente, le module vous avertit sans rien modifier.
+
+Le correctif a été vérifié sur Ianseo 20250210.
 
 ## Mise à jour du module
 
