@@ -7,7 +7,7 @@ Ce module complémentaire pour **Ianseo** permet l'intégration facilitée dans 
 ## Installation
 
 1. Ajoutez le dossier téléchargé `InscriptarcImport` tel quel dans le dossier `htdocs > Modules > Custom`.
-2. Utilisez le module dans Ianseo depuis l'onglet **Modules** > **Import Inscriptarc (blasons)** : il s'ouvre directement dans la fenêtre Ianseo, sous le menu habituel.
+2. Utilisez le module dans Ianseo depuis l'onglet **Modules** > **Import Inscriptarc** : il s'ouvre directement dans la fenêtre Ianseo, sous le menu habituel.
 
 ## Utilisation
 
