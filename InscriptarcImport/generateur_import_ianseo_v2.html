@@ -275,7 +275,7 @@ function build(){
     $("result").hidden=true;updateImport();return;
   }
   $("out").value=all.map(r=>r.join(sep)).join("\r\n")+"\r\n";
-  $("summary").textContent=`${rows.length} ligne(s) d'archers dont ${zeroed} inscription(s) additionnelle(s) + ${targets.length} ligne(s) ##TARGET##`+(xMap?"":" (Excel non chargé : aucun blason ajouté)")+(removedTargets?` — ${removedTargets} ligne(s) ##TARGET## d'origine supprimée(s) du CSV Inscriptarc`:"");
+  $("summary").textContent=`${rows.length} ligne(s) d'archers dont ${zeroed} inscription(s) additionnelle(s) + ${targets.length} ligne(s) ##TARGET##`+(xMap?"":" (Excel non chargé : aucun blason ajouté)")+(removedTargets?` (${removedTargets} ligne(s) ##TARGET## d'origine supprimée(s) du CSV Inscriptarc)`:"");
 
   // 3) rapport
   const lost=xMap?[...xMap.entries()].filter(([k,e])=>!usedX.has(k)&&(e.tri==="o"||e.tri==="oui")&&e.arm!=="co").map(([k,e])=>`Excel ligne ${e.line} : ${esc(e.lic)} départ ${esc(e.dep)} (trispot, absent du CSV)`):[];

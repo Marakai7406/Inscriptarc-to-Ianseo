@@ -4,6 +4,7 @@
 
 ### Modifié
 - La vérification de mise à jour sur GitHub est gardée 24 h : la page ne fait plus attendre jusqu'à 5 s à chaque ouverture, surtout sans Internet. Une ligne discrète indique la version installée et l'heure de la dernière vérification, avec un bouton « Vérifier maintenant ».
+- Résumé de conversion : le nombre de lignes ##TARGET## d'origine supprimées du CSV Inscriptarc est indiqué entre parenthèses.
 
 ### Sécurité
 - Les messages de mise à jour et de correctif sont affichés en texte échappé.
