@@ -111,3 +111,32 @@ function Inscriptarc_CheckRemoteVersion($ghUser, $ghRepo, $ghBranch, $localVersi
         'updateAvailable' => version_compare($remoteVersion, $localVersion, '>'),
     );
 }
+
+/**
+ * Inscriptarc_CheckRemoteVersion() avec un cache de 24 h (fichier dans le dossier temporaire de PHP).
+ *
+ * Sans cache, chaque ouverture de la page interrogeait GitHub (jusqu'à 5 s d'attente sans Internet).
+ * Le résultat, réussi ou non, est gardé 24 h ; il est refait plus tôt si la version installée a
+ * changé ou si l'utilisateur clique sur « Vérifier maintenant » ($force).
+ *
+ * @return array mêmes clés que Inscriptarc_CheckRemoteVersion() + checkedAt (horodatage Unix)
+ */
+function Inscriptarc_CheckRemoteVersionCached($moduleDir, $ghUser, $ghRepo, $ghBranch, $localVersion, $force = false)
+{
+    $file = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'inscriptarc-version-'
+        . md5($moduleDir . '|' . $ghUser . '|' . $ghRepo . '|' . $ghBranch) . '.json';
+
+    if (!$force) {
+        $cached = json_decode((string) @file_get_contents($file), true);
+        if (is_array($cached) && isset($cached['checkedAt'], $cached['localVersion'])
+            && $cached['localVersion'] === $localVersion
+            && time() - (int) $cached['checkedAt'] < 86400) {
+            return $cached;
+        }
+    }
+
+    $result = Inscriptarc_CheckRemoteVersion($ghUser, $ghRepo, $ghBranch, $localVersion);
+    $result['checkedAt'] = time();
+    @file_put_contents($file, json_encode($result), LOCK_EX);
+    return $result;
+}

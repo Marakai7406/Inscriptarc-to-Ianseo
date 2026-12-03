@@ -1,5 +1,14 @@
 # Historique des versions
 
+## [1.2.1] - 2026-12-03
+
+### Modifié
+- La vérification de mise à jour sur GitHub est gardée 24 h : la page ne fait plus attendre jusqu'à 5 s à chaque ouverture, surtout sans Internet. Une ligne discrète indique la version installée et l'heure de la dernière vérification, avec un bouton « Vérifier maintenant ».
+
+### Sécurité
+- Les messages de mise à jour et de correctif sont affichés en texte échappé.
+- Le tableau de résultat renvoyé par Ianseo après un import est recopié sans rien d'actif (structure du tableau et texte seulement) : un nom contenant du HTML ne peut plus s'exécuter dans la page.
+
 ## [1.2.0] - 2026-11-30
 
 ### Ajouté

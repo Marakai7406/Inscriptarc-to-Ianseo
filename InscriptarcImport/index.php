@@ -4,8 +4,9 @@
  *
  * Comportement :
  *  1. Contrôle d'accès IANSEO.
- *  2. À chaque ouverture du module : vérifie la version locale (fichier VERSION)
- *     par rapport à celle publiée sur GitHub, et l'état du correctif ListLoad.php.
+ *  2. À l'ouverture du module : vérifie la version locale (fichier VERSION) par rapport
+ *     à celle publiée sur GitHub (résultat gardé 24 h, bouton « Vérifier maintenant »),
+ *     et l'état du correctif ListLoad.php.
  *  3. Affiche la page DANS l'interface Ianseo (en-tête, menu) : bannières
  *     d'information/action si nécessaire, puis l'outil generateur_import_ianseo_v2.html
  *     (son <style> et le contenu de son <body>, sans modification du fichier sur disque).
@@ -42,18 +43,19 @@ $InscriptarcToken = $_SESSION['InscriptarcToken'];
 
 // --- traitement d'une action (mise à jour module / correctif ListLoad) ---
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['inscriptarc_action'])) {
+    $action = (string) $_POST['inscriptarc_action'];
     // Une action qui ÉCRIT sur le disque exige le niveau Lecture/Écriture du module
     // (même périmètre ACL 'modGeneric' que la consultation, mais pas en lecture seule).
-    checkFullACL(AclModules, 'modGeneric', AclReadWrite);
+    // Revérifier la version disponible ne modifie ni IANSEO ni le module : la lecture suffit.
+    checkFullACL(AclModules, 'modGeneric', $action === 'check_update' ? AclReadOnly : AclReadWrite);
 
     if (!hash_equals($InscriptarcToken, (string) ($_POST['inscriptarc_token'] ?? ''))) {
         $_SESSION['InscriptarcFlash'] = array(
-            'type' => 'error',
-            'text' => "Jeton de sécurité invalide ou expiré, merci de réessayer.",
+            'type'  => 'error',
+            'lines' => array("Jeton de sécurité invalide ou expiré, merci de réessayer."),
         );
     } else {
         $log    = array();
-        $action = $_POST['inscriptarc_action'];
 
         if ($action === 'update_module') {
             $ok = Inscriptarc_UpdateModule(
@@ -63,10 +65,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['inscriptarc_action'])
                 INSCRIPTARC_GITHUB_BRANCH,
                 $log
             );
-            $_SESSION['InscriptarcFlash'] = array('type' => $ok ? 'ok' : 'error', 'text' => implode('<br>', $log));
+            $_SESSION['InscriptarcFlash'] = array('type' => $ok ? 'ok' : 'error', 'lines' => $log);
         } elseif ($action === 'patch_listload') {
             $ok = Inscriptarc_ApplyListLoadPatch($ListLoadPath, $log);
-            $_SESSION['InscriptarcFlash'] = array('type' => $ok ? 'ok' : 'error', 'text' => implode('<br>', $log));
+            $_SESSION['InscriptarcFlash'] = array('type' => $ok ? 'ok' : 'error', 'lines' => $log);
+        } elseif ($action === 'check_update') {
+            Inscriptarc_CheckRemoteVersionCached(INSCRIPTARC_MODULE_DIR, INSCRIPTARC_GITHUB_USER, INSCRIPTARC_GITHUB_REPO,
+                INSCRIPTARC_GITHUB_BRANCH, Inscriptarc_GetLocalVersion(INSCRIPTARC_MODULE_DIR), true);
         }
     }
 
@@ -79,9 +84,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['inscriptarc_action'])
 $Flash = isset($_SESSION['InscriptarcFlash']) ? $_SESSION['InscriptarcFlash'] : null;
 unset($_SESSION['InscriptarcFlash']);
 
-// --- vérification de version (à chaque ouverture du module) ---
+// --- vérification de version (résultat gardé 24 h : la page ne fait plus attendre sans Internet) ---
 $LocalVersion = Inscriptarc_GetLocalVersion(INSCRIPTARC_MODULE_DIR);
-$UpdateInfo   = Inscriptarc_CheckRemoteVersion(INSCRIPTARC_GITHUB_USER, INSCRIPTARC_GITHUB_REPO, INSCRIPTARC_GITHUB_BRANCH, $LocalVersion);
+$UpdateInfo   = Inscriptarc_CheckRemoteVersionCached(INSCRIPTARC_MODULE_DIR, INSCRIPTARC_GITHUB_USER, INSCRIPTARC_GITHUB_REPO,
+    INSCRIPTARC_GITHUB_BRANCH, $LocalVersion);
 
 // --- état du correctif ListLoad.php ---
 $ListLoadStatus = Inscriptarc_DetectListLoadStatus($ListLoadPath);
@@ -154,11 +160,14 @@ function Inscriptarc_RenderBanner($Flash, $UpdateInfo, $ListLoadStatus, $LocalVe
     .insc-box button{padding:6px 12px;border:2px solid #16263a;border-radius:4px;background:#16263a;color:#fff;font:600 .9rem inherit;cursor:pointer}
     .insc-box button:hover{background:#ffdc13;color:#16263a;border-color:#16263a}
     .insc-box small{display:block;margin-top:4px;color:#5b6b7a}
+    .insc-meta{margin:0 0 12px;font-size:.85rem;color:#5b6b7a}
+    .insc-meta form{display:inline;margin-left:6px}
+    .insc-meta button{padding:0;border:0;background:none;color:#2d6ca8;font:inherit;text-decoration:underline;cursor:pointer}
     </style>
     <div class="insc-banners">
         <?php if ($Flash): ?>
             <div class="insc-box <?= $Flash['type'] === 'ok' ? 'ok' : 'error' ?>">
-                <?= $Flash['text'] /* messages déjà en texte brut échappé construits côté PHP */ ?>
+                <?= implode('<br>', array_map(function ($l) { return htmlspecialchars((string) $l, ENT_QUOTES, 'UTF-8'); }, (array) ($Flash['lines'] ?? array()))) ?>
             </div>
         <?php endif; ?>
 
@@ -180,6 +189,18 @@ function Inscriptarc_RenderBanner($Flash, $UpdateInfo, $ListLoadStatus, $LocalVe
                 Vérification de mise à jour impossible : <?= htmlspecialchars($UpdateInfo['error']) ?>
             </div>
         <?php endif; ?>
+
+        <div class="insc-meta">
+            Module version <?= htmlspecialchars($LocalVersion) ?>
+            <?php if (!empty($UpdateInfo['checkedAt'])): ?>
+                · mises à jour vérifiées le <?= date('d/m/Y à H:i', (int) $UpdateInfo['checkedAt']) ?>
+            <?php endif; ?>
+            <form method="post">
+                <input type="hidden" name="inscriptarc_action" value="check_update">
+                <input type="hidden" name="inscriptarc_token" value="<?= htmlspecialchars($Token) ?>">
+                <button type="submit">Vérifier maintenant</button>
+            </form>
+        </div>
 
         <?php if ($ListLoadStatus === 'needs_patch'): ?>
             <div class="insc-box warn">
