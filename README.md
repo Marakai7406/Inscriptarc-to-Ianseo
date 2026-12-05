@@ -1,6 +1,6 @@
 # Inscriptarc to Ianseo
 
-**Version 1.2.1**
+**Version 1.2.2**
 
 Ce module complémentaire pour **Ianseo** permet l'intégration facilitée dans le logiciel d'une gestion des inscriptions via **Inscriptarc**. Il gère également la non prise en compte dans le classement des départs additionnels des archers.
 

@@ -1,5 +1,11 @@
 # Historique des versions
 
+## [1.2.2] - 2026-12-05
+
+### Corrigé
+- Import direct : juste avant l'envoi, le module vérifie que le concours ouvert dans Ianseo est toujours celui affiché. Sinon rien n'est importé et un message l'explique (issue #1, proposée par clepoittevin).
+- Mise à jour automatique : droits vérifiés avant de toucher au module, sauvegarde vérifiée, restauration automatique de l'ancienne version si une copie échoue, verrou contre deux mises à jour simultanées (issue #3, proposée par clepoittevin).
+
 ## [1.2.1] - 2026-12-03
 
 ### Modifié

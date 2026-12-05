@@ -43,4 +43,6 @@ La session cloud ne peut pas créer de release ni pousser de tag elle-même : pa
 ## État (05/12/2026)
 - John met à jour IANSEO avec son propre module de mise à jour : vérifier le correctif ListLoad.php après chaque mise à jour d'IANSEO (le bloc peut changer).
 - `main` = v1.2.1 (publiée le 05/12/2026, validée par John ; tag et release créés par le workflow).
-- Ouverts sur GitHub vers `main` (branches sources supprimées) : PR #6 mise à jour atomique, #7 XSS du résultat (recoupe 1.2.1), #8 vérifier le concours ouvert juste avant l'envoi. Issues #1 à #5, dont #2 : installer une release taguée vérifiée plutôt que la branche main.
+- `dev` = 1.2.2 (à tester) : reprend les PR #8 (concours vérifié juste avant l'import, endpoint `index.php?inscriptarc=current_tour`) et #6 (mise à jour sûre : pré-vérification, sauvegarde vérifiée, restauration, verrou `backups/.update.lock`).
+- Issues et PR proposées par un contributeur externe, clepoittevin : relire tout code externe avant de l'intégrer ; reprendre ses PR sur `dev` (cherry-pick), jamais les fusionner directement dans `main`.
+- #5/#7 fermées (corrigé en 1.2.1). #4 corrigée en 1.2.1 (cache 24 h). Restent : #1, #3 (corrigées en 1.2.2, à fermer à la publication), #2 (installer une release taguée vérifiée plutôt que la branche main), PR #6 et #8 à fermer à la publication.
