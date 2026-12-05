@@ -41,5 +41,6 @@ La session cloud ne peut pas créer de release ni pousser de tag elle-même : pa
 - Sauvegardes imbriquées dans le module : un dossier frère avec `menu.php` apparaîtrait dans le menu IANSEO.
 
 ## État (05/12/2026)
-- `main` = v1.2.0. `dev` = 1.2.1 non publiée.
+- John met à jour IANSEO avec son propre module de mise à jour : vérifier le correctif ListLoad.php après chaque mise à jour d'IANSEO (le bloc peut changer).
+- `main` = v1.2.1 (publiée le 05/12/2026, validée par John ; tag et release créés par le workflow).
 - Ouverts sur GitHub vers `main` (branches sources supprimées) : PR #6 mise à jour atomique, #7 XSS du résultat (recoupe 1.2.1), #8 vérifier le concours ouvert juste avant l'envoi. Issues #1 à #5, dont #2 : installer une release taguée vérifiée plutôt que la branche main.
