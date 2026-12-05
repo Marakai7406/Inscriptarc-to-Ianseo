@@ -43,8 +43,8 @@ La session cloud ne peut pas créer de release ni pousser de tag elle-même : pa
 
 ## État (05/12/2026)
 - John met à jour IANSEO avec son propre module de mise à jour : vérifier le correctif ListLoad.php après chaque mise à jour d'IANSEO (le bloc peut changer).
-- `main` = v1.2.1 (publiée le 05/12/2026, validée par John ; tag et release créés par le workflow).
-- `dev` = 1.2.3 (à tester) : mise à jour depuis la release vérifiée par SHA-256 (issue #2). 1.2.2 validée par John : reprend les PR #8 (concours vérifié juste avant l'import, endpoint `index.php?inscriptarc=current_tour`) et #6 (mise à jour sûre : pré-vérification, sauvegarde vérifiée, restauration, verrou `backups/.update.lock`).
+- `main` = v1.2.3 (publiée le 05/12/2026, validée par John ; tag et release créés par le workflow, avec `.sha256`).
+- 1.2.3 : mise à jour depuis la release vérifiée par SHA-256 (issue #2). 1.2.2 validée par John : reprend les PR #8 (concours vérifié juste avant l'import, endpoint `index.php?inscriptarc=current_tour`) et #6 (mise à jour sûre : pré-vérification, sauvegarde vérifiée, restauration, verrou `backups/.update.lock`).
 - Issues et PR proposées par un contributeur externe, clepoittevin : relire tout code externe avant de l'intégrer ; reprendre ses PR sur `dev` (cherry-pick), jamais les fusionner directement dans `main`.
-- #5/#7 fermées (corrigé en 1.2.1). #4 corrigée en 1.2.1 (cache 24 h). À fermer à la publication : issues #1, #2, #3, #4, PR #6 et #8.
+- #5/#7 fermées (corrigé en 1.2.1). #4 corrigée en 1.2.1 (cache 24 h). Issues #1 à #5 et PR #6 à #8 toutes fermées le 05/12/2026 (commentaire « Merci bcp Cédric ! »).
 - Cédric = clepoittevin. Audit du 05/12/2026 : toutes ses issues (#1 à #5) et PR (#6 à #8) sont couvertes sur `dev` (1.2.3). Choix assumés : #4 traitée par le cache (pas de vérification asynchrone en JS) ; #8 garde une fenêtre de quelques millisecondes entre vérification et POST (fermable seulement en modifiant ListLoad.php).
