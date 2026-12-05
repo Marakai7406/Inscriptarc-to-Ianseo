@@ -2,6 +2,12 @@
 
 Module complémentaire Ianseo (PHP + un outil HTML/JS autonome). Langue du projet : français.
 
+## Règles de travail (John)
+- Travail en local → John teste → push sur `dev`. Publication sur `main` uniquement sur décision de John (voir plus bas). Jamais de push forcé.
+- Mettre à jour ce CLAUDE.md (sur `dev`) à chaque nouvelle info de contexte. Poser des questions avant d'agir. Tout en français.
+- Version : fichier `VERSION` + ligne du README + section en tête du `CHANGELOG.md` (semver).
+- Fonctionnement d'IANSEO, tables, vocabulaire : base commune du projet Claude « Modules complémentaires Ianseo » (`kb/base-connaissance-ianseo.md`). Code de référence : dépôt `Marakai7406/Ianseo_20250210` (vérifier toute hypothèse sur le cœur dedans).
+
 ## Structure
 - `InscriptarcImport/` : le module, à copier dans `htdocs/Modules/Custom/` d'Ianseo. C'est le seul dossier téléchargé par la mise à jour automatique (`src/SelfUpdater.php`).
 - `InscriptarcImport/VERSION` : version du module. Le module installé compare ce fichier à celui de la branche `main` (raw.githubusercontent.com) : **ne pas le déplacer ni le renommer**, ni renommer le dossier `InscriptarcImport/`.
@@ -20,3 +26,20 @@ Module complémentaire Ianseo (PHP + un outil HTML/JS autonome). Langue du proje
 4. Le workflow `.github/workflows/release.yml` crée alors tout seul le tag `vX.Y.Z` et la release GitHub avec le zip et les notes tirées du CHANGELOG. Vérifier ensuite avec `gh api repos/Marakai7406/Inscriptarc-to-Ianseo/releases/latest`.
 
 La session cloud ne peut pas créer de release ni pousser de tag elle-même : passer par ce workflow.
+
+## Logique de conversion (dernier `<script>` du générateur)
+0. Supprime les lignes `##TARGET##` de l'export Inscriptarc (elles n'ont pas le 6ᵉ champ départ) et les compte dans le résumé.
+1. Colonnes 6 à 10 : « 1 » gardé sur la 1re ligne de chaque licence + division, « 0 » ensuite (inscriptions additionnelles non classées). Une autre division garde ses « 1 » (correctif multi-armes).
+2. `##TARGET##;licence;div;classe;1[;départ]` générées depuis l'XLS (clé licence + départ ; trispot « o/oui » et arme ≠ « co »). Option « Sans numéro de départ » = 5 champs.
+- Import direct : POST vers `Partecipants/ListLoad.php` (`TextList=1`, `txtList` séparé par tabulations, options `OverwritePreviousArchers`, `DeletePreviousArchers`, `NoTeamUpdate`) ; droit `AclParticipants/'pAdvancedEntries'` RW. ListLoad importe dans le concours de la session **au moment du POST**. Résultat lu dans le dernier `table.Tabella` hors `form`, recopié sans rien d'actif (ListLoad n'échappe pas les champs).
+- `index.php` injecte le `<style>` et le `<body>` du HTML dans la page IANSEO (styles limités à `#insc-app`, script isolé à cause du `$` de jQuery) avec `window.INSCRIPTARC_IANSEO`.
+
+## Bugs et leçons
+- Inscriptarc a changé son export (lignes `##TARGET##` sans départ) → suppression automatique (1.1.1).
+- Un `ListLoad.php` fourni tout fait venait d'une version d'IANSEO plus récente et cassait l'import sur 20250210 → seul le correctif automatique est documenté.
+- Vérification de version synchrone = jusqu'à 5 s d'attente sans Internet → cache 24 h (1.2.1).
+- Sauvegardes imbriquées dans le module : un dossier frère avec `menu.php` apparaîtrait dans le menu IANSEO.
+
+## État (05/12/2026)
+- `main` = v1.2.0. `dev` = 1.2.1 non publiée.
+- Ouverts sur GitHub vers `main` (branches sources supprimées) : PR #6 mise à jour atomique, #7 XSS du résultat (recoupe 1.2.1), #8 vérifier le concours ouvert juste avant l'envoi. Issues #1 à #5, dont #2 : installer une release taguée vérifiée plutôt que la branche main.
