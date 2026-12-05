@@ -1,6 +1,6 @@
 # Inscriptarc to Ianseo
 
-**Version 1.2.2**
+**Version 1.2.3**
 
 Ce module complémentaire pour **Ianseo** permet l'intégration facilitée dans le logiciel d'une gestion des inscriptions via **Inscriptarc**. Il gère également la non prise en compte dans le classement des départs additionnels des archers.
 
@@ -29,7 +29,9 @@ Le correctif a été vérifié sur Ianseo 20250210.
 
 ## Mise à jour du module
 
-À chaque ouverture du module, la version installée (fichier `VERSION`) est comparée à celle publiée sur la branche `main` de ce dépôt GitHub. Si une version plus récente existe, un bandeau le signale et propose une mise à jour en un clic : le module télécharge l'archive du dépôt, sauvegarde l'ancienne version du dossier `InscriptarcImport` (horodatée, à côté de celui-ci) puis installe la nouvelle.
+À l'ouverture du module, la version installée (fichier `VERSION`) est comparée à la **dernière release publiée** sur GitHub (vérification gardée 24 h, bouton « Vérifier maintenant »). Si une version plus récente existe, un bandeau le signale et propose une mise à jour en un clic : le module télécharge le zip de cette release, **vérifie son empreinte SHA-256** (publiée avec la release), sauvegarde l'ancienne version du dossier `InscriptarcImport` (horodatée, à côté de celui-ci) puis installe la nouvelle. Si une copie échoue, l'ancienne version est remise en place automatiquement.
+
+Sans accès Internet, le module fonctionne normalement : il l'indique discrètement et reste sur sa version. Une archive dont l'empreinte ne correspond pas est refusée, rien n'est modifié.
 
 Prérequis côté serveur pour que la mise à jour automatique fonctionne :
 - accès Internet sortant depuis PHP (cURL, ou `allow_url_fopen` activé) ;

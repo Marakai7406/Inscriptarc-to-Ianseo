@@ -2,8 +2,8 @@
 /**
  * SelfUpdater.php
  *
- * Télécharge l'archive ZIP de la branche GitHub du dépôt, en extrait uniquement
- * le sous-dossier InscriptarcImport/ dans un dossier temporaire, puis applique
+ * Télécharge l'archive ZIP de la dernière release GitHub, vérifie son empreinte SHA-256,
+ * en extrait uniquement le sous-dossier InscriptarcImport/ dans un dossier temporaire, puis applique
  * la nouvelle version au module de façon sûre :
  *  1. pré-vérification des droits d'écriture AVANT de toucher au module ;
  *  2. sauvegarde vérifiée de l'ancienne version (backups/<horodatage>/) ;
@@ -18,6 +18,21 @@
 
 require_once __DIR__ . '/UpdateChecker.php';
 require_once __DIR__ . '/PureZipExtractor.php';
+
+/**
+ * Préfixe du dossier du module dans l'archive : "InscriptarcImport/" (zip de release) ou
+ * "<racine>/InscriptarcImport/" (zip de branche). Repéré grâce au fichier VERSION du module.
+ * Renvoie "InscriptarcImport/" par défaut : l'absence du dossier est détectée ensuite.
+ */
+function Inscriptarc_ModulePrefix(array $names)
+{
+    foreach ($names as $name) {
+        if (preg_match('#^((?:[^/]+/)?InscriptarcImport/)VERSION$#', (string) $name, $m)) {
+            return $m[1];
+        }
+    }
+    return 'InscriptarcImport/';
+}
 
 /**
  * Copie récursivement $src dans $dst.
@@ -451,7 +466,7 @@ function Inscriptarc_RecursiveDelete($dir)
  * @param array  $log       Tableau passé par référence, rempli de messages à afficher à l'utilisateur.
  * @return bool true si la mise à jour a été appliquée avec succès.
  */
-function Inscriptarc_UpdateModule($moduleDir, $ghUser, $ghRepo, $ghBranch, &$log)
+function Inscriptarc_UpdateModule($moduleDir, $ghUser, $ghRepo, &$log)
 {
     $log[] = "Démarrage de la mise à jour du module…";
 
@@ -462,12 +477,31 @@ function Inscriptarc_UpdateModule($moduleDir, $ghUser, $ghRepo, $ghBranch, &$log
         $log[] = "Extension ZipArchive absente : bascule automatique sur l'extracteur ZIP intégré (nécessite gzinflate/zlib).";
     }
 
-    $zipUrl  = "https://codeload.github.com/{$ghUser}/{$ghRepo}/zip/refs/heads/{$ghBranch}";
-    $zipData = Inscriptarc_HttpGet($zipUrl, 30);
-    if ($zipData === false) {
-        $log[] = "Échec : impossible de télécharger l'archive depuis GitHub (vérifiez l'accès Internet sortant du serveur).";
+    // Dernière release (contenu figé par un tag) et son empreinte SHA-256, relues au moment du clic.
+    $release = Inscriptarc_FetchLatestRelease($ghUser, $ghRepo);
+    if (!$release['ok']) {
+        $log[] = "Échec : " . $release['error'] . " Mise à jour annulée, rien n'a été touché.";
         return false;
     }
+    $localVersion = Inscriptarc_GetLocalVersion($moduleDir);
+    if (!version_compare($release['remoteVersion'], $localVersion, '>')) {
+        $log[] = "Le module est déjà à jour (version " . $localVersion . "). Rien n'a été modifié.";
+        return false;
+    }
+    $log[] = "Version à installer : " . $release['remoteVersion'] . " (release GitHub v" . $release['remoteVersion'] . ").";
+
+    $zipData = Inscriptarc_HttpGet($release['zipUrl'], 60);
+    if ($zipData === false) {
+        $log[] = "Échec : impossible de télécharger l'archive de la release depuis GitHub (vérifiez l'accès Internet sortant du serveur).";
+        return false;
+    }
+    // Vérification d'intégrité AVANT toute extraction : une archive tronquée ou modifiée est refusée.
+    $actual = hash('sha256', $zipData);
+    if (!hash_equals($release['sha256'], $actual)) {
+        $log[] = "Échec par sécurité : l'empreinte SHA-256 de l'archive téléchargée ne correspond pas à celle publiée avec la release. Mise à jour annulée, rien n'a été touché.";
+        return false;
+    }
+    $log[] = "Empreinte SHA-256 de l'archive vérifiée.";
 
     $tmpZip = tempnam(sys_get_temp_dir(), 'inscriptarc_');
     if ($tmpZip === false || file_put_contents($tmpZip, $zipData) === false) {
@@ -497,10 +531,13 @@ function Inscriptarc_UpdateModule($moduleDir, $ghUser, $ghRepo, $ghBranch, &$log
             return false;
         }
 
-        // Le zip GitHub contient un dossier racine du type "Inscriptarc-to-Ianseo-main/".
-        // On ne garde que son sous-dossier InscriptarcImport/.
-        $rootEntry  = $zip->getNameIndex(0);
-        $rootPrefix = explode('/', rtrim($rootEntry, '/'))[0] . '/InscriptarcImport/';
+        // Le zip de release contient InscriptarcImport/ à la racine (ancien zip de branche :
+        // sous un dossier "Inscriptarc-to-Ianseo-main/"). On ne garde que InscriptarcImport/.
+        $names = array();
+        for ($i = 0; $i < $zip->numFiles; $i++) {
+            $names[] = $zip->getNameIndex($i);
+        }
+        $rootPrefix = Inscriptarc_ModulePrefix($names);
 
         for ($i = 0; $i < $zip->numFiles; $i++) {
             $name = $zip->getNameIndex($i);
@@ -532,10 +569,7 @@ function Inscriptarc_UpdateModule($moduleDir, $ghUser, $ghRepo, $ghBranch, &$log
             return false;
         }
 
-        // Nom du dossier racine = préfixe du premier nom de fichier trouvé (ex: "Inscriptarc-to-Ianseo-main/").
-        reset($allFiles);
-        $firstName  = key($allFiles); // équivalent de array_key_first(), absent de PHP 7.2
-        $rootPrefix = ($firstName !== null ? explode('/', $firstName)[0] : '') . '/InscriptarcImport/';
+        $rootPrefix = Inscriptarc_ModulePrefix(array_keys($allFiles));
 
         foreach ($allFiles as $name => $content) {
             if (strpos($name, $rootPrefix) !== 0) {

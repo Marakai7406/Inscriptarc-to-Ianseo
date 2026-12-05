@@ -42,7 +42,6 @@ if (isset($_GET['inscriptarc']) && $_GET['inscriptarc'] === 'current_tour') {
 define('INSCRIPTARC_MODULE_DIR',     dirname(__FILE__));
 define('INSCRIPTARC_GITHUB_USER',    'Marakai7406');
 define('INSCRIPTARC_GITHUB_REPO',    'Inscriptarc-to-Ianseo');
-define('INSCRIPTARC_GITHUB_BRANCH',  'main');
 
 require_once INSCRIPTARC_MODULE_DIR . '/src/UpdateChecker.php';
 require_once INSCRIPTARC_MODULE_DIR . '/src/SelfUpdater.php';
@@ -79,7 +78,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['inscriptarc_action'])
                 INSCRIPTARC_MODULE_DIR,
                 INSCRIPTARC_GITHUB_USER,
                 INSCRIPTARC_GITHUB_REPO,
-                INSCRIPTARC_GITHUB_BRANCH,
                 $log
             );
             $_SESSION['InscriptarcFlash'] = array('type' => $ok ? 'ok' : 'error', 'lines' => $log);
@@ -88,7 +86,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['inscriptarc_action'])
             $_SESSION['InscriptarcFlash'] = array('type' => $ok ? 'ok' : 'error', 'lines' => $log);
         } elseif ($action === 'check_update') {
             Inscriptarc_CheckRemoteVersionCached(INSCRIPTARC_MODULE_DIR, INSCRIPTARC_GITHUB_USER, INSCRIPTARC_GITHUB_REPO,
-                INSCRIPTARC_GITHUB_BRANCH, Inscriptarc_GetLocalVersion(INSCRIPTARC_MODULE_DIR), true);
+                Inscriptarc_GetLocalVersion(INSCRIPTARC_MODULE_DIR), true);
         }
     }
 
@@ -104,7 +102,7 @@ unset($_SESSION['InscriptarcFlash']);
 // --- vérification de version (résultat gardé 24 h : la page ne fait plus attendre sans Internet) ---
 $LocalVersion = Inscriptarc_GetLocalVersion(INSCRIPTARC_MODULE_DIR);
 $UpdateInfo   = Inscriptarc_CheckRemoteVersionCached(INSCRIPTARC_MODULE_DIR, INSCRIPTARC_GITHUB_USER, INSCRIPTARC_GITHUB_REPO,
-    INSCRIPTARC_GITHUB_BRANCH, $LocalVersion);
+    $LocalVersion);
 
 // --- état du correctif ListLoad.php ---
 $ListLoadStatus = Inscriptarc_DetectListLoadStatus($ListLoadPath);
@@ -203,7 +201,7 @@ function Inscriptarc_RenderBanner($Flash, $UpdateInfo, $ListLoadStatus, $LocalVe
                 </form>
                 <small>Une sauvegarde horodatée du module actuel sera créée avant toute modification.</small>
             </div>
-        <?php elseif (!$UpdateInfo['ok']): ?>
+        <?php elseif (!$UpdateInfo['ok'] && empty($UpdateInfo['offline'])): ?>
             <div class="insc-box warn">
                 Vérification de mise à jour impossible : <?= htmlspecialchars($UpdateInfo['error']) ?>
             </div>
@@ -211,7 +209,9 @@ function Inscriptarc_RenderBanner($Flash, $UpdateInfo, $ListLoadStatus, $LocalVe
 
         <div class="insc-meta">
             Module version <?= htmlspecialchars($LocalVersion) ?>
-            <?php if (!empty($UpdateInfo['checkedAt'])): ?>
+            <?php if (!empty($UpdateInfo['offline'])): ?>
+                · pas d'accès Internet : mises à jour non vérifiées, le module reste sur cette version
+            <?php elseif (!empty($UpdateInfo['checkedAt'])): ?>
                 · mises à jour vérifiées le <?= date('d/m/Y à H:i', (int) $UpdateInfo['checkedAt']) ?>
             <?php endif; ?>
             <form method="post">

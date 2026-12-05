@@ -1,5 +1,18 @@
 # Historique des versions
 
+## [1.2.3] - 2026-12-05
+
+### Sécurité
+- La mise à jour automatique installe la **dernière release publiée** (contenu figé par un tag) au lieu du contenu de la branche `main` au moment du clic (issue #2, proposée par clepoittevin).
+- L'empreinte SHA-256 du zip, publiée avec chaque release, est vérifiée avant toute extraction : une archive tronquée ou modifiée est refusée.
+
+### Modifié
+- Sans accès Internet, plus de bandeau d'avertissement : une mention discrète indique que le module reste sur sa version. Un échec de vérification n'est gardé qu'1 h (24 h pour une vérification réussie).
+- Le workflow de publication joint le fichier `InscriptarcImport_vX.Y.Z.zip.sha256` à chaque release.
+
+### Corrigé
+- Sans cURL, le téléchargement de secours suit désormais les redirections de GitHub (indispensables pour les fichiers de release).
+
 ## [1.2.2] - 2026-12-05
 
 ### Corrigé

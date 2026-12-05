@@ -46,6 +46,9 @@ jobs:
         run: |
           V="${{ steps.v.outputs.version }}"
           git archive --format=zip -o "InscriptarcImport_v$V.zip" HEAD InscriptarcImport README.md CHANGELOG.md
+          # Empreinte SHA-256 du zip : vérifiée par le module avant toute mise à jour automatique
+          sha256sum "InscriptarcImport_v$V.zip" > "InscriptarcImport_v$V.zip.sha256"
+          cat "InscriptarcImport_v$V.zip.sha256"
           # Notes = section "## [X.Y.Z]" du CHANGELOG.md (jusqu'à la section suivante)
           awk -v v="$V" '
             $0 ~ "^## \\[" v "\\]" {on=1; next}
@@ -65,6 +68,7 @@ jobs:
         run: |
           gh release create "${{ steps.v.outputs.tag }}" \
             "InscriptarcImport_v${{ steps.v.outputs.version }}.zip" \
+            "InscriptarcImport_v${{ steps.v.outputs.version }}.zip.sha256" \
             --target "$GITHUB_SHA" \
             --title "${{ steps.v.outputs.tag }}" \
             --notes-file notes.md \

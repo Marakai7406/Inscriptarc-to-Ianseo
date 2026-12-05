@@ -10,7 +10,8 @@ Module complémentaire Ianseo (PHP + un outil HTML/JS autonome). Langue du proje
 
 ## Structure
 - `InscriptarcImport/` : le module, à copier dans `htdocs/Modules/Custom/` d'Ianseo. C'est le seul dossier téléchargé par la mise à jour automatique (`src/SelfUpdater.php`).
-- `InscriptarcImport/VERSION` : version du module. Le module installé compare ce fichier à celui de la branche `main` (raw.githubusercontent.com) : **ne pas le déplacer ni le renommer**, ni renommer le dossier `InscriptarcImport/`.
+- `InscriptarcImport/VERSION` : version du module. Depuis 1.2.3, le module installé compare ce fichier à la **dernière release GitHub** (API `releases/latest`), télécharge son zip `InscriptarcImport_vX.Y.Z.zip` et vérifie l'empreinte SHA-256 (fichier `.sha256` joint par le workflow et/ou champ `digest` de GitHub, identiques si les deux existent ; sans empreinte = refus). Les versions ≤ 1.2.2 lisent encore `main/InscriptarcImport/VERSION` et le zip de branche : **ne pas déplacer ni renommer `VERSION` ni le dossier `InscriptarcImport/`**.
+- Sans Internet (exigence de John : le PC IANSEO est souvent hors ligne) : aucune alerte, mention discrète, le module reste sur sa version. `Inscriptarc_HttpGet` peut être redéfinie avant l'inclusion (garde `function_exists`) : pratique pour tester sans réseau.
 - `InscriptarcImport/generateur_import_ianseo_v2.html` : l'outil de conversion CSV/XLS (toute la logique est dans le dernier `<script>`, la ligne géante avant est SheetJS minifié : ne pas la modifier).
 - `InscriptarcImport/src/patch/*.txt` : blocs avant/après du correctif de `Partecipants/ListLoad.php`, vérifiés sur Ianseo 20250210 (dépôt `Marakai7406/Ianseo_20250210`). Ne pas les retaper à la main.
 
@@ -43,6 +44,7 @@ La session cloud ne peut pas créer de release ni pousser de tag elle-même : pa
 ## État (05/12/2026)
 - John met à jour IANSEO avec son propre module de mise à jour : vérifier le correctif ListLoad.php après chaque mise à jour d'IANSEO (le bloc peut changer).
 - `main` = v1.2.1 (publiée le 05/12/2026, validée par John ; tag et release créés par le workflow).
-- `dev` = 1.2.2 (à tester) : reprend les PR #8 (concours vérifié juste avant l'import, endpoint `index.php?inscriptarc=current_tour`) et #6 (mise à jour sûre : pré-vérification, sauvegarde vérifiée, restauration, verrou `backups/.update.lock`).
+- `dev` = 1.2.3 (à tester) : mise à jour depuis la release vérifiée par SHA-256 (issue #2). 1.2.2 validée par John : reprend les PR #8 (concours vérifié juste avant l'import, endpoint `index.php?inscriptarc=current_tour`) et #6 (mise à jour sûre : pré-vérification, sauvegarde vérifiée, restauration, verrou `backups/.update.lock`).
 - Issues et PR proposées par un contributeur externe, clepoittevin : relire tout code externe avant de l'intégrer ; reprendre ses PR sur `dev` (cherry-pick), jamais les fusionner directement dans `main`.
-- #5/#7 fermées (corrigé en 1.2.1). #4 corrigée en 1.2.1 (cache 24 h). Restent : #1, #3 (corrigées en 1.2.2, à fermer à la publication), #2 (installer une release taguée vérifiée plutôt que la branche main), PR #6 et #8 à fermer à la publication.
+- #5/#7 fermées (corrigé en 1.2.1). #4 corrigée en 1.2.1 (cache 24 h). À fermer à la publication : issues #1, #2, #3, #4, PR #6 et #8.
+- Cédric = clepoittevin.
