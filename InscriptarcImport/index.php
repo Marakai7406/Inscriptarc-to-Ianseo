@@ -184,7 +184,7 @@ function Inscriptarc_RenderBanner($Flash, $UpdateInfo, $ListLoadStatus, $LocalVe
     <div class="insc-banners">
         <?php if ($Flash): ?>
             <div class="insc-box <?= $Flash['type'] === 'ok' ? 'ok' : 'error' ?>">
-                <?= implode('<br>', array_map(function ($l) { return htmlspecialchars((string) $l, ENT_QUOTES, 'UTF-8'); }, (array) ($Flash['lines'] ?? array()))) ?>
+                <?= implode('<br>', array_map(function ($l) { return htmlspecialchars((string) $l, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }, (array) ($Flash['lines'] ?? array()))) ?>
             </div>
         <?php endif; ?>
 

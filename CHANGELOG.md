@@ -5,6 +5,7 @@
 ### Sécurité
 - La mise à jour automatique installe la **dernière release publiée** (contenu figé par un tag) au lieu du contenu de la branche `main` au moment du clic (issue #2, proposée par clepoittevin).
 - L'empreinte SHA-256 du zip, publiée avec chaque release, est vérifiée avant toute extraction : une archive tronquée ou modifiée est refusée.
+- Tableau de résultat de l'import : seules les classes simples sont recopiées (jamais celles du module, `insc-*`), et une imbrication trop profonde est coupée. Messages : un texte mal encodé reste affiché au lieu de disparaître. Complète la 1.2.1 avec les derniers points de la PR #7.
 
 ### Modifié
 - Sans accès Internet, plus de bandeau d'avertissement : une mention discrète indique que le module reste sur sa version. Un échec de vérification n'est gardé qu'1 h (24 h pour une vérification réussie).
