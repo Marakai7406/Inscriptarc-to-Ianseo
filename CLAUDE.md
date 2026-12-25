@@ -44,10 +44,10 @@ La session cloud ne peut pas créer de release ni pousser de tag elle-même : pa
 - Vérification de version synchrone = jusqu'à 5 s d'attente sans Internet → cache 24 h (1.2.1).
 - Sauvegardes imbriquées dans le module : un dossier frère avec `menu.php` apparaîtrait dans le menu IANSEO.
 
-## État (05/12/2026)
+## État (25/12/2026)
 - John met à jour IANSEO avec son propre module de mise à jour : vérifier le correctif ListLoad.php après chaque mise à jour d'IANSEO (le bloc peut changer).
-- 1.3.0 (25/12/2026) : tir individuel gardé sur les seconds départs. À tester par John, pas encore sur `dev` ni `main`.
-- `main` = v1.2.3 (publiée le 05/12/2026, validée par John ; tag et release créés par le workflow, avec `.sha256`).
+- `main` = v1.3.0 (publiée le 25/12/2026 sur décision de John) : tir individuel gardé sur les seconds départs.
+- v1.2.3 (publiée le 05/12/2026, validée par John ; tag et release créés par le workflow, avec `.sha256`).
 - 1.2.3 : mise à jour depuis la release vérifiée par SHA-256 (issue #2). 1.2.2 validée par John : reprend les PR #8 (concours vérifié juste avant l'import, endpoint `index.php?inscriptarc=current_tour`) et #6 (mise à jour sûre : pré-vérification, sauvegarde vérifiée, restauration, verrou `backups/.update.lock`).
 - Issues et PR proposées par un contributeur externe, clepoittevin : relire tout code externe avant de l'intégrer ; reprendre ses PR sur `dev` (cherry-pick), jamais les fusionner directement dans `main`.
 - #5/#7 fermées (corrigé en 1.2.1). #4 corrigée en 1.2.1 (cache 24 h). Issues #1 à #5 et PR #6 à #8 toutes fermées le 05/12/2026 (commentaire « Merci bcp Cédric ! »).

@@ -2,6 +2,8 @@
 
 ## [1.3.0] - 2026-12-25
 
+Correctif de la gestion des seconds tirs pour permettre le bon affichage et l'export des autres tirs.
+
 ### Modifié
 - Départs additionnels d'un archer : le **tir individuel** (6ᵉ colonne, « Qual. Ind. », `EnIndClEvent`) n'est plus mis à « Non », pour que leurs résultats puissent être exportés. L'équipe, la finale individuelle, la finale par équipe et l'équipe mixte restent à « Non ».
 - Conséquence : IANSEO classe aussi ces départs dans le classement individuel par catégorie ; un archer peut donc y apparaître deux fois.
