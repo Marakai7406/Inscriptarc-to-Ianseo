@@ -1,5 +1,11 @@
 # Historique des versions
 
+## [1.3.0] - 2026-12-25
+
+### Modifié
+- Départs additionnels d'un archer : le **tir individuel** (6ᵉ colonne, « Qual. Ind. », `EnIndClEvent`) n'est plus mis à « Non », pour que leurs résultats puissent être exportés. L'équipe, la finale individuelle, la finale par équipe et l'équipe mixte restent à « Non ».
+- Conséquence : IANSEO classe aussi ces départs dans le classement individuel par catégorie ; un archer peut donc y apparaître deux fois.
+
 ## [1.2.3] - 2026-12-05
 
 ### Sécurité

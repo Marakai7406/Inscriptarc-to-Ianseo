@@ -30,7 +30,10 @@ La session cloud ne peut pas créer de release ni pousser de tag elle-même : pa
 
 ## Logique de conversion (dernier `<script>` du générateur)
 0. Supprime les lignes `##TARGET##` de l'export Inscriptarc (elles n'ont pas le 6ᵉ champ départ) et les compte dans le résumé.
-1. Colonnes 6 à 10 : « 1 » gardé sur la 1re ligne de chaque licence + division, « 0 » ensuite (inscriptions additionnelles non classées). Une autre division garde ses « 1 » (correctif multi-armes).
+1. Colonnes 7 à 10 (`EnTeamClEvent`, `EnIndFEvent`, `EnTeamFEvent`, `EnTeamMixEvent`) : « 1 » gardé sur la 1re ligne de chaque licence + division, « 0 » ensuite. Une autre division garde ses « 1 » (correctif multi-armes).
+   - Colonne 6 (`EnIndClEvent`, clé `IndClEvent`, « Qual. Ind. » dans PopEdit.php ; John l'appelle « Tir individuel ») : laissée telle quelle depuis 1.3.0 (demande de John, 25/12/2026 : sinon les résultats des seconds départs ne sont pas exportés). À ne pas confondre avec `EnIndFEvent` (« Finale Ind. », épreuve individuelle).
+   - Effet : IANSEO classe aussi le second départ (`QuClRank`), l'archer peut figurer deux fois dans sa catégorie. L'export FR de 20250210 ne filtre pas sur `EnIndClEvent` et retire déjà le rang du second départ ; l'export de la version de John (rev-16) est différent et n'a pas été lu.
+   - LiveScreen 1.2.1+ reconnaît un second tir à `EnIndClEvent=0` : avec 1.3.0, il est classé avec les autres au lieu d'aller sous « Seconds tirs ».
 2. `##TARGET##;licence;div;classe;1[;départ]` générées depuis l'XLS (clé licence + départ ; trispot « o/oui » et arme ≠ « co »). Option « Sans numéro de départ » = 5 champs.
 - Import direct : POST vers `Partecipants/ListLoad.php` (`TextList=1`, `txtList` séparé par tabulations, options `OverwritePreviousArchers`, `DeletePreviousArchers`, `NoTeamUpdate`) ; droit `AclParticipants/'pAdvancedEntries'` RW. ListLoad importe dans le concours de la session **au moment du POST**. Résultat lu dans le dernier `table.Tabella` hors `form`, recopié sans rien d'actif (ListLoad n'échappe pas les champs).
 - `index.php` injecte le `<style>` et le `<body>` du HTML dans la page IANSEO (styles limités à `#insc-app`, script isolé à cause du `$` de jQuery) avec `window.INSCRIPTARC_IANSEO`.
@@ -43,6 +46,7 @@ La session cloud ne peut pas créer de release ni pousser de tag elle-même : pa
 
 ## État (05/12/2026)
 - John met à jour IANSEO avec son propre module de mise à jour : vérifier le correctif ListLoad.php après chaque mise à jour d'IANSEO (le bloc peut changer).
+- 1.3.0 (25/12/2026) : tir individuel gardé sur les seconds départs. À tester par John, pas encore sur `dev` ni `main`.
 - `main` = v1.2.3 (publiée le 05/12/2026, validée par John ; tag et release créés par le workflow, avec `.sha256`).
 - 1.2.3 : mise à jour depuis la release vérifiée par SHA-256 (issue #2). 1.2.2 validée par John : reprend les PR #8 (concours vérifié juste avant l'import, endpoint `index.php?inscriptarc=current_tour`) et #6 (mise à jour sûre : pré-vérification, sauvegarde vérifiée, restauration, verrou `backups/.update.lock`).
 - Issues et PR proposées par un contributeur externe, clepoittevin : relire tout code externe avant de l'intégrer ; reprendre ses PR sur `dev` (cherry-pick), jamais les fusionner directement dans `main`.

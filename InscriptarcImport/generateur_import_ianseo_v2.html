@@ -62,7 +62,7 @@ body.insc-standalone{margin:0;background:#F0F8FF}
 <p class="lead"><b>1. Téléchargez depuis INSCRIPTARC</b> le fichier CSV "Export pour I@nseo" et le fichier XLS  du  "Module d'export personnalisé" (cochez à minima les cases licence, numéro départ, arme et trispot).<br>
 <b>2. Mettez à jour le type de trispot</b> dans Ianseo > Compétition > Paramètres de la compétition > Gérer les cibles (modifier "Tri spot standard" par "Vegas Réduit" par exemple).</p>
 
-<p class="lead">L’outil désactive la prise en compte dans le classement des départs additionnels des archers (seul le premier départ compte pour le classement), et il ajoute les lignes <code>##TARGET##</code> des archers en trispot. Les lignes <code>##TARGET##</code> déjà présentes dans l'export CSV d'Inscriptarc sont supprimées et remplacées par celles générées par l'outil.</p>
+<p class="lead">Pour les départs additionnels des archers, l’outil garde le tir individuel à « Oui » (leurs résultats restent exportables) et met à « Non » l’équipe et les finales (individuelle, équipe, équipe mixte) : seul le premier départ y compte. Il ajoute aussi les lignes <code>##TARGET##</code> des archers en trispot. Les lignes <code>##TARGET##</code> déjà présentes dans l'export CSV d'Inscriptarc sont supprimées et remplacées par celles générées par l'outil.</p>
 
 <div class="drops">
   <label class="drop" id="dropCsv" tabindex="0" for="fileCsv">
@@ -230,15 +230,18 @@ function build(){
   const removedTargets=parsed.filter(isTarget).length;
   const rows=parsed.filter(r=>!isTarget(r));
 
-  // 1) colonnes 6 à 10 : "1" conservé sur la 1re ligne de chaque licence + division, "0" ensuite
-  //    (une même licence dans une division différente garde ses "1")
+  // 1) colonnes 7 à 10 (équipe et finales) : "1" conservé sur la 1re ligne de chaque
+  //    licence + division, "0" ensuite (une même licence dans une division différente garde ses "1").
+  //    La colonne 6 (tir individuel, EnIndClEvent) n'est pas modifiée : elle doit rester à "1"
+  //    sur les seconds départs pour que leurs résultats soient exportés.
   const seenLic=new Set();let zeroed=0;
   rows.forEach(r=>{
     const lk=licKey(r[0]);if(!lk)return;
     const k=lk+"|"+String(r[2]??"").replace(/\s/g,"").toUpperCase();
     if(seenLic.has(k)){
       let changed=false;
-      for(let i=5;i<=9;i++){if(r[i]!=="0"){r[i]="0";changed=true;}}
+      if(r[5]===undefined)r[5]="1"; // colonne absente = "oui" pour IANSEO
+      for(let i=6;i<=9;i++){if(r[i]!=="0"){r[i]="0";changed=true;}}
       if(changed)zeroed++;
     }else seenLic.add(k);
   });
