@@ -57,7 +57,7 @@ La session cloud ne peut pas créer de release ni pousser de tag elle-même : pa
 - LGPL v3 (`LGPL-3.0-only`) pour tous les modules de John, actuels et futurs, sauf Entraîneurs (autre projet, non concerné). Mention obligatoire : « Idée originale et développement : Marakai7406 ».
 - `COPYING` (GPL v3), `COPYING.LESSER` (LGPL v3) et `NOTICE` existent à la racine (pour GitHub) et dans `InscriptarcImport/` (pour rester avec le module installé) : garder les deux copies identiques. Tout nouveau fichier source reçoit l'en-tête SPDX.
 - Buts de John : gratuit pour les clubs, intégration possible par l'équipe de IANSEO, idée toujours attribuée, pouvoir lui-même en tirer de l'argent, éviter la revente tel quel (la LGPL ne l'interdit pas).
-- Contributions de Cédric (clepoittevin) : John dit avoir son accord pour la LGPL v3 (26/12/2026). Une autre licence (vente, intégration sous la licence de IANSEO) demande aussi son accord pour son code.
+- Contributions de Cédric (clepoittevin) : John a son accord écrit pour la LGPL v3 (26/12/2026), rien à lui redemander. Une autre licence (vente, intégration sous la licence de IANSEO) demande aussi son accord pour son code.
 - IANSEO 20250210 n'est pas en LGPL : `LICENSE.txt` = FSL-1.1-ALv2 (usage non concurrent, puis Apache 2.0 deux ans après chaque version). Ne pas recopier de code de IANSEO dans un module sans le signaler dans `NOTICE`.
 - `src/patch/*.txt` = extraits de `ListLoad.php` de IANSEO : ils restent sous FSL, sans en-tête (comparés octet par octet). SheetJS 0.18.5 : Apache 2.0.
 - `main` = `dev` = 1.3.1 (publiée le 26/12/2026 sur décision de John, sans test dans IANSEO) : ajout de la licence, aucun changement de fonctionnement.
