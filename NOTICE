@@ -1,0 +1,27 @@
+Inscriptarc to Ianseo
+=====================
+
+Idée originale et développement : Marakai7406 (https://github.com/Marakai7406)
+Contributions : clepoittevin (https://github.com/clepoittevin)
+Copyright (C) 2026 Marakai7406 et contributeurs
+Source : https://github.com/Marakai7406/Inscriptarc-to-Ianseo
+
+Ce module est un logiciel libre : vous pouvez l'utiliser, le modifier et le
+redistribuer selon les termes de la GNU Lesser General Public License, version 3
+(SPDX : LGPL-3.0-only). Texte complet : COPYING.LESSER (LGPL v3), qui complète
+COPYING (GPL v3).
+
+Il est distribué SANS AUCUNE GARANTIE, dans les limites prévues par la licence.
+
+Condition supplémentaire (article 7 b de la GPL v3) : toute redistribution, même
+modifiée, doit conserver la mention « Idée originale et développement :
+Marakai7406 » et le présent fichier NOTICE.
+
+Éléments de tiers, qui gardent leur propre licence
+--------------------------------------------------
+- src/patch/old_block.txt et src/patch/new_block.txt : extraits de
+  Partecipants/ListLoad.php de IANSEO. Copyright Ianseo, licence FSL-1.1-ALv2
+  (https://ianseo.net/IanseoLicense-FSL-1.1-ALv2.html). Non couverts par la LGPL.
+- SheetJS (xlsx.js) 0.18.5, intégré à generateur_import_ianseo_v2.html :
+  Copyright (C) 2013-present SheetJS, licence Apache 2.0
+  (https://www.apache.org/licenses/LICENSE-2.0).

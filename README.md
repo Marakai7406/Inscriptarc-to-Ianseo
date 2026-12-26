@@ -1,6 +1,6 @@
 # Inscriptarc to Ianseo
 
-**Version 1.3.0**
+**Version 1.3.1**
 
 Ce module complémentaire pour **Ianseo** permet l'intégration facilitée dans le logiciel d'une gestion des inscriptions via **Inscriptarc**. Il gère également les départs additionnels des archers : le tir individuel reste à « Oui » (résultats exportables), l'équipe et les finales passent à « Non ».
 
@@ -53,3 +53,9 @@ Seules les **5 dernières** sauvegardes de chaque type sont conservées : à cha
 Pour restaurer manuellement (par FTP/SFTP ou gestionnaire de fichiers de l'hébergeur) :
 - *Module* : supprimez le contenu actuel de `InscriptarcImport` (hors sous-dossier `backups`), copiez-y le contenu de `InscriptarcImport/backups/<horodatage le plus récent>/`.
 - *ListLoad.php* : supprimez le `ListLoad.php` défaillant, copiez `Partecipants/inscriptarc_backups/ListLoad.php.bak_<horodatage>` le plus récent vers `Partecipants/ListLoad.php`.
+
+## Licence
+
+Idée originale et développement : [Marakai7406](https://github.com/Marakai7406). Contributions : [clepoittevin](https://github.com/clepoittevin).
+
+Module libre et gratuit, sous licence [GNU LGPL v3](COPYING.LESSER) (`LGPL-3.0-only`), sans garantie. Toute redistribution, même modifiée, doit conserver la licence et le fichier [NOTICE](NOTICE). Les extraits de `ListLoad.php` de IANSEO et la bibliothèque SheetJS gardent leur propre licence, détaillée dans `NOTICE`.

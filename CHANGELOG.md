@@ -1,5 +1,9 @@
 # Historique des versions
 
+## [1.3.1] - 2026-12-26
+
+- Le module est désormais sous licence GNU LGPL v3 (`COPYING.LESSER`, `COPYING`), avec un fichier `NOTICE` et une mention dans chaque fichier source. Aucun changement de fonctionnement.
+
 ## [1.3.0] - 2026-12-25
 
 Correctif de la gestion des seconds tirs pour permettre le bon affichage et l'export des autres tirs.

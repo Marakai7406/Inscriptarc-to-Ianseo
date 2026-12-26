@@ -1,4 +1,9 @@
 <?php
+// Inscriptarc to Ianseo — Idée originale et développement : Marakai7406
+// SPDX-FileCopyrightText: 2026 Marakai7406
+// SPDX-FileContributor: clepoittevin
+// SPDX-License-Identifier: LGPL-3.0-only
+
 /**
  * SelfUpdater.php
  *
